@@ -1,5 +1,9 @@
 // Site-wide content shared by the header and footer.
 
+// Links with this href open the appointment popup (see AppointmentModal); the contact
+// page form carries id="appointment" so it also works as a plain link.
+export const APPOINTMENT_HREF = "/contact#appointment";
+
 export const site = {
   name: "All About Your Health",
   logo: {
@@ -21,13 +25,13 @@ export const site = {
     phone: "904-823-3301",
     phoneHref: "tel:+19048233301",
     fax: "(904) 823-3328",
-    email: "aboutfeetstaff@gmail.com",
+    email: "frontdesk@aafal.net",
     fullAddress: "2005 Highway US 1, St. Augustine, FL 32086",
   },
-  cta: { label: "Request an Appointment", href: "/contact" },
+  cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
   // Google Apps Script web app URL (ends in /exec) that saves form submissions to the
   // Google Sheet. Setup: google-apps-script/Code.gs. While empty, the form uses email.
-  formEndpoint: "https://script.google.com/macros/s/AKfycbyzMuSgomlrzvgEof9fvQDZ7DuL6OtXF8ZJ7BEO6ukJAZ0MDT0CnAqbUcCJCf9dqi6-qg/exec",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbwBxn7D4R49lLFiqA0ZMwrrC9WjIpXNY2SE9FgPHtzy_h83Udw3S7GDhwSeO8vStuJwzA/exec",
   footer: {
     // Icons: see Icons map in Footer.tsx
     features: [

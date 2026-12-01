@@ -10,6 +10,9 @@
  *   4. Authorize when asked, then copy the web app URL (it ends in /exec).
  *   5. Paste that URL into `formEndpoint` in src/content/site.ts.
  *
+ * Emailing needs one extra permission: after pasting this version, run `doPost` once from
+ * the editor (or re-deploy) and approve the "send email" authorization prompt.
+ *
  * After editing this script, use Deploy > Manage deployments > Edit >
  * "New version" so the URL stays the same.
  *
@@ -18,6 +21,7 @@
  */
 const SHEET_ID = "1lNQqVRtnMBlMmjqrmF-PLy0akHjje3JwqkqF6Gy0erc";
 const TAB_NAME = "Appointments"; // created automatically on the first submission
+const NOTIFY_EMAIL = "frontdesk@aafal.net"; // every submission is also emailed here
 const HEADERS = ["Submitted at", "Name", "Email", "Phone", "Message"];
 
 function doPost(e) {
@@ -49,6 +53,14 @@ function doPost(e) {
     sheet.appendRow(row);
     SpreadsheetApp.flush();
 
+    // Email a copy to the front desk. A mail failure must not lose the request,
+    // which is already saved in the sheet.
+    try {
+      notify(row, clean(p.source, 40).replace(/^'/, ""));
+    } catch (mailErr) {
+      console.error(mailErr);
+    }
+
     return reply({ ok: true });
   } catch (err) {
     console.error(err);
@@ -56,6 +68,26 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function notify(row, source) {
+  const unq = (v) => String(v).replace(/^'/, "");
+  const [, name, email, phone, message] = row;
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    replyTo: unq(email), // replying goes straight to the patient
+    subject: "Website appointment request: " + unq(name),
+    body: [
+      "New request from the website" + (source ? " (" + source + ")" : "") + ":",
+      "",
+      "Name:    " + unq(name),
+      "Email:   " + unq(email),
+      "Phone:   " + unq(phone),
+      "",
+      "Message:",
+      unq(message) || "(none)",
+    ].join("\n"),
+  });
 }
 
 // Trims, caps the length, and stops input from being run as a spreadsheet formula

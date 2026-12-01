@@ -16,7 +16,7 @@ export default function ContactPage() {
     <main>
       <ContactHero />
 
-      <section className="bg-white py-14 lg:py-20">
+      <section id="appointment" className="scroll-mt-24 bg-white py-14 lg:py-20">
         <div className="container-site">
           <h2 className="mb-8 text-[28px] leading-tight font-bold tracking-[-0.015em] sm:text-4xl">
             Request an appointment below

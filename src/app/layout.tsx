@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
+import AppointmentModal from "@/components/ui/AppointmentModal";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <AppointmentModal />
       </body>
     </html>
   );

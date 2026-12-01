@@ -29,13 +29,8 @@ export const aboutPage = {
   },
   insurance: {
     label: "Insurance",
-    title: "We accept most major insurance plans",
-    // TODO: point to the real accepted-plans page/PDF once the client supplies it
-    button: { label: "Complete list of accepted plans", href: "/contact" },
-    logos: [
-      { name: "Medicare", src: "/logo/Medicare-logo-1536x436.png" },
-      { name: "Blue Cross Blue Shield", src: "/logo/BCBS-logo-.png" },
-    ],
+    title: "We accept most insurance plans",
+    text: "Please give the office a call to confirm your coverage.",
   },
   office: {
     label: "Our office",

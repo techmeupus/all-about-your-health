@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, HeartHandshake, HeartPulse, MapPin, Microscope, Phone, Users } from "lucide-react";
+import { ArrowRight, Clock, HeartHandshake, HeartPulse, Mail, MapPin, Microscope, Phone, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { specialties } from "@/content/home";
 import { site } from "@/content/site";
@@ -69,7 +69,7 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
 }
 
 export default function Footer() {
-  const { schedule, address, mapUrl, phone, phoneHref } = site.contact;
+  const { schedule, address, mapUrl, phone, phoneHref, email } = site.contact;
   const { tagline, quickLinks } = site.footer;
   const linkClass = "text-sm text-white/70 transition-colors hover:text-teal-bright";
 
@@ -133,6 +133,12 @@ export default function Footer() {
               <a href={phoneHref} className="flex items-center gap-3 font-semibold text-white hover:text-teal-bright">
                 <Phone aria-hidden className="size-4 shrink-0 text-teal-bright" />
                 {phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${email}`} className="flex items-center gap-3 text-white/70 hover:text-teal-bright">
+                <Mail aria-hidden className="size-4 shrink-0 text-teal-bright" />
+                {email}
               </a>
             </li>
             <li>

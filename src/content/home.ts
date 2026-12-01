@@ -1,11 +1,12 @@
 // Home page copy. Edit text here without touching the section markup.
+import { APPOINTMENT_HREF } from "@/content/site";
 
 export const hero = {
   eyebrow: "Comprehensive care. Expert treatment. Better tomorrows.",
   titleLines: ["Your Health.", "Our Priority."],
   description:
     "From podiatry to wound care, hyperbaric medicine, regenerative medicine and infectious disease — we provide comprehensive, multispecialty care for your whole health.",
-  cta: { label: "Request an Appointment", href: "/contact" },
+  cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
   image: {
     src: "/hero.webp",
     alt: "Our team of physicians and care providers in the clinic lobby",
@@ -35,7 +36,7 @@ export const about = {
   quote:
     "My team and I utilize the most current and effective technologies in diagnosing and treating the conditions of the Legs, Ankles, and Feet. We are here to help you with Wound Care, Veins, and all ailments of the lower extremities. We hope to continue to earn the trust of the community as one of the top rated podiatrists in our area.",
   author: { name: "Dr. Rosana Rodriguez", role: "Founder" },
-  cta: { label: "Book an Appointment", href: "/contact" },
+  cta: { label: "Book an Appointment", href: APPOINTMENT_HREF },
 };
 
 export const specialties = {
@@ -138,5 +139,5 @@ export const ctaBanner = {
   title: "Your Health. Our Priority.",
   description:
     "Schedule an appointment today and take the first step toward better health and mobility.",
-  cta: { label: "Request an Appointment", href: "/contact" },
+  cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
 };

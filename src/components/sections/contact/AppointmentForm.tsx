@@ -12,7 +12,8 @@ type Status = "idle" | "sending" | "saved" | "emailed" | "error";
 // There is no server on the static host, so submissions are posted to a Google Apps
 // Script web app that adds them to a Google Sheet (see google-apps-script/Code.gs).
 // Until site.formEndpoint is set, submitting opens the visitor's email app instead.
-export default function AppointmentForm() {
+// `plain` drops the card styling, for use inside the popup.
+export default function AppointmentForm({ plain = false }: { plain?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -59,7 +60,11 @@ export default function AppointmentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[14px] border border-line bg-white p-6 shadow-[0_14px_40px_-24px_rgb(11_59_112/0.35)] sm:p-8"
+      className={
+        plain
+          ? ""
+          : "rounded-[14px] border border-line bg-white p-6 shadow-[0_14px_40px_-24px_rgb(11_59_112/0.35)] sm:p-8"
+      }
     >
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
@@ -91,6 +96,7 @@ export default function AppointmentForm() {
 
       {/* Spam trap: hidden from people, filled in by bots. */}
       <input name="hp_field" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <input type="hidden" name="source" value={plain ? "Popup" : "Contact page"} />
 
       <div className="mt-6 flex flex-col items-center gap-3">
         <button
