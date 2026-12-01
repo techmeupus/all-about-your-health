@@ -25,6 +25,9 @@ export const site = {
     fullAddress: "2005 Highway US 1, St. Augustine, FL 32086",
   },
   cta: { label: "Request an Appointment", href: "/contact" },
+  // Google Apps Script web app URL (ends in /exec) that saves form submissions to the
+  // Google Sheet. Setup: google-apps-script/Code.gs. While empty, the form uses email.
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyzMuSgomlrzvgEof9fvQDZ7DuL6OtXF8ZJ7BEO6ukJAZ0MDT0CnAqbUcCJCf9dqi6-qg/exec",
   footer: {
     // Icons: see Icons map in Footer.tsx
     features: [

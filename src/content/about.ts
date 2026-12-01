@@ -13,7 +13,7 @@ export const aboutPage = {
     image: { src: "/hero.webp", alt: "Our team of physicians and care providers in the clinic lobby" },
     paragraphs: [
       "All About Feet & Legs was formed as a Top Podiatry Group in St Augustine to bring the highest level of care for the lower extremities to the St. Johns County area.",
-      "Dr. Rodriguez, Dr. Borzok, Dr. Nguyen, and their team strive daily to create an experience like no other when it comes to bringing their patients back to health.",
+      "Dr. Rodriguez, Dr. Borzok, and their team strive daily to create an experience like no other when it comes to bringing their patients back to health.",
       "The office is equipped with the latest in technologic advancements to help heal common ailments such as plantar fasciitis, varicose veins, peripheral vascular disease, diabetic wounds, peripheral neuropathy, ingrown toenails, hammer toes, bunion deformities, and more.",
     ],
     conditions: [

@@ -7,26 +7,54 @@ import { site } from "@/content/site";
 const field =
   "h-12 w-full rounded-[10px] border border-line bg-cyan-pale px-4 text-[15px] text-navy placeholder:text-muted focus:border-teal focus:bg-white focus:outline-2 focus:outline-teal/30";
 
-// There is no server on the static host, so submitting opens the visitor's email app
-// with the request pre-filled and addressed to the office. Swap handleSubmit for a
-// fetch() to a form service (Formspree, etc.) if a hosted endpoint is added later.
-export default function AppointmentForm() {
-  const [sent, setSent] = useState(false);
+type Status = "idle" | "sending" | "saved" | "emailed" | "error";
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+// There is no server on the static host, so submissions are posted to a Google Apps
+// Script web app that adds them to a Google Sheet (see google-apps-script/Code.gs).
+// Until site.formEndpoint is set, submitting opens the visitor's email app instead.
+export default function AppointmentForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = [
-      `Name: ${d.get("name")}`,
-      `Email: ${d.get("email")}`,
-      `Phone: ${d.get("phone")}`,
-      "",
-      `${d.get("message") ?? ""}`,
-    ].join("\n");
-    const subject = "Appointment request";
-    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const d = new FormData(form);
+
+    if (!site.formEndpoint) {
+      const body = [
+        `Name: ${d.get("name")}`,
+        `Email: ${d.get("email")}`,
+        `Phone: ${d.get("phone")}`,
+        "",
+        `${d.get("message") ?? ""}`,
+      ].join("\n");
+      const subject = "Appointment request";
+      window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("emailed");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      // A URL-encoded body with no custom headers avoids a CORS preflight,
+      // which Apps Script web apps don't answer.
+      const res = await fetch(site.formEndpoint, {
+        method: "POST",
+        body: new URLSearchParams(d as unknown as Record<string, string>),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result: { ok?: boolean } = await res.json();
+      if (!result.ok) throw new Error("Submission rejected");
+      form.reset();
+      setStatus("saved");
+    } catch {
+      setStatus("error");
+    }
   }
+
+  const phoneLink = (
+    <a href={site.contact.phoneHref} className="font-semibold text-teal">{site.contact.phone}</a>
+  );
 
   return (
     <form
@@ -61,20 +89,27 @@ export default function AppointmentForm() {
         </label>
       </div>
 
+      {/* Spam trap: hidden from people, filled in by bots. */}
+      <input name="hp_field" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+
       <div className="mt-6 flex flex-col items-center gap-3">
         <button
           type="submit"
-          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-teal px-8 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgb(0_156_154/0.55)] transition-colors hover:bg-teal-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+          disabled={status === "sending"}
+          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-teal px-8 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgb(0_156_154/0.55)] transition-colors hover:bg-teal-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-wait disabled:opacity-60"
         >
           <Send aria-hidden className="size-4" />
-          Send appointment request
+          {status === "sending" ? "Sending…" : "Send appointment request"}
         </button>
-        {sent && (
-          <p role="status" className="text-center text-sm text-body">
-            Your email app should open with your request. If it doesn&apos;t, call us at{" "}
-            <a href={site.contact.phoneHref} className="font-semibold text-teal">{site.contact.phone}</a>.
-          </p>
-        )}
+        <p role="status" className="text-center text-sm text-body empty:-mt-3">
+          {status === "saved" && <>Thank you. Your request has been sent and our office will contact you.</>}
+          {status === "emailed" && (
+            <>Your email app should open with your request. If it doesn&apos;t, call us at {phoneLink}.</>
+          )}
+          {status === "error" && (
+            <>We couldn&apos;t send your request. Please try again or call us at {phoneLink}.</>
+          )}
+        </p>
       </div>
     </form>
   );
