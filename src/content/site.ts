@@ -31,7 +31,7 @@ export const site = {
   cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
   // Google Apps Script web app URL (ends in /exec) that saves form submissions to the
   // Google Sheet. Setup: google-apps-script/Code.gs. While empty, the form uses email.
-  formEndpoint: "https://script.google.com/macros/s/AKfycbwBxn7D4R49lLFiqA0ZMwrrC9WjIpXNY2SE9FgPHtzy_h83Udw3S7GDhwSeO8vStuJwzA/exec",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbwCt9weclQYPiUN0u8jOqfkj0jPlH0fTHJAi2asnkAkir4-Cm0WetTe3OPyBaFrKBEtuA/exec",
   footer: {
     // Icons: see Icons map in Footer.tsx
     features: [

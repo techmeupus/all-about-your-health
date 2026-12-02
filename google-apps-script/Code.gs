@@ -21,8 +21,24 @@
  */
 const SHEET_ID = "1lNQqVRtnMBlMmjqrmF-PLy0akHjje3JwqkqF6Gy0erc";
 const TAB_NAME = "Appointments"; // created automatically on the first submission
-const NOTIFY_EMAIL = "frontdesk@aafal.net"; // every submission is also emailed here
-const HEADERS = ["Submitted at", "Name", "Email", "Phone", "Message"];
+// Every submission, from every form on the site, is also emailed to all of these.
+const NOTIFY_EMAILS = [
+  "frontdesk@aafal.net",
+  "abrarsharief12@gmail.com",
+  "arunkeezhedath123@gmail.com",
+];
+const HEADERS = ["Submitted at", "Name", "Email", "Phone", "Message", "Source", "Email status"];
+
+// Run this once from the Apps Script editor (select "testEmail" > Run). It asks for the
+// "send email" permission and sends a test message to everyone in NOTIFY_EMAILS.
+function testEmail() {
+  MailApp.sendEmail({
+    to: NOTIFY_EMAILS.join(","),
+    subject: "Test: website form emails",
+    body: "If you received this, website form emails are working.",
+  });
+  console.log("Sent to " + NOTIFY_EMAILS.join(", ") + ". Remaining quota: " + MailApp.getRemainingDailyQuota());
+}
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -38,6 +54,7 @@ function doPost(e) {
       clean(p.email, 200),
       clean(p.phone, 40),
       clean(p.message, 3000),
+      clean(p.source, 40), // which form: "Contact page" or "Popup"
     ];
     if (!row[1] || !row[2] || !row[3]) return reply({ ok: false, error: "Missing required fields" });
 
@@ -49,17 +66,24 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
       sheet.setFrozenRows(1);
+    } else {
+      // Keeps the header row current on sheets created before a column was added.
+      sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     }
     sheet.appendRow(row);
+    const rowNumber = sheet.getLastRow();
     SpreadsheetApp.flush();
 
-    // Email a copy to the front desk. A mail failure must not lose the request,
-    // which is already saved in the sheet.
+    // Email a copy to everyone in NOTIFY_EMAILS. A mail failure must not lose the request,
+    // which is already saved in the sheet; the result is written to the "Email status" column.
+    let status = "Sent";
     try {
       notify(row, clean(p.source, 40).replace(/^'/, ""));
     } catch (mailErr) {
       console.error(mailErr);
+      status = "FAILED: " + String(mailErr && mailErr.message || mailErr).slice(0, 200);
     }
+    sheet.getRange(rowNumber, HEADERS.length).setValue(status);
 
     return reply({ ok: true });
   } catch (err) {
@@ -74,7 +98,7 @@ function notify(row, source) {
   const unq = (v) => String(v).replace(/^'/, "");
   const [, name, email, phone, message] = row;
   MailApp.sendEmail({
-    to: NOTIFY_EMAIL,
+    to: NOTIFY_EMAILS.join(","),
     replyTo: unq(email), // replying goes straight to the patient
     subject: "Website appointment request: " + unq(name),
     body: [
