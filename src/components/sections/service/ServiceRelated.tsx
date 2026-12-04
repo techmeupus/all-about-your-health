@@ -6,7 +6,8 @@ import { serviceHref, type Service } from "@/content/services";
 // Other treatments in the same specialty; linked when they have their own page
 export default function ServiceRelated({ service: s }: { service: Service }) {
   const specialty = specialties.items.find((x) => x.name === s.specialty);
-  const others = specialty?.treatments.filter((t) => t.toLowerCase() !== s.name.toLowerCase()) ?? [];
+  // Skip this page itself, also when listed under another name (see service.aliases)
+  const others = specialty?.treatments.filter((t) => serviceHref(t) !== `/services/${s.slug}`) ?? [];
   if (!specialty || !others.length) return null;
 
   return (

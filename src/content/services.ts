@@ -4,9 +4,16 @@
 export type ServiceSection = {
   id: string;
   title: string;
-  paragraphs?: string[];
+  paragraphs?: string[]; // may contain links written as [label](href)
+  alert?: string[]; // red "urgent" box shown after the paragraphs, e.g. when to call 911
+  sources?: { label: string; href: string }[]; // small "Sources" line at the end of the section
+  cta?: boolean; // "Request an Appointment" + phone buttons after the paragraphs
   intro?: string; // shown above `factors` / `bullets`
   bullets?: string[]; // simple bulleted list shown after `intro`
+  afterBullets?: string[]; // paragraphs shown after `bullets` / `subsections`; may contain [label](href) links
+  // Titled sub-topics (h3), each with its own text and optional source link
+  subsections?: { title: string; text: string; source?: { label: string; href: string } }[];
+  subsectionGrid?: boolean; // show `subsections` side by side (two columns) instead of stacked
   factors?: { icon: string; term: string; text: string }[]; // icons: see Icons map in ServiceRiskFactors.tsx
   callout?: string; // call-to-action box at the end of the section
   // Photo tiles shown after `intro`. `image` is optional (gradient tile when missing), e.g. "/servicesimg/sports/golf.jpg"
@@ -16,6 +23,9 @@ export type ServiceSection = {
 export type Service = {
   slug: string;
   name: string;
+  aliases?: string[]; // other names used in treatment lists / cards that should link to this page
+  heading?: string; // page H1 when it should differ from `name` (name stays in breadcrumbs and links)
+  intro?: string | string[]; // paragraph(s) in the banner, shown with appointment + phone buttons
   specialty: string; // must match a name in content/home.ts specialties
   tagline: string;
   summary: string;
@@ -390,6 +400,102 @@ export const services: Service[] = [
     providerSlug: "rosana-rodriguez",
   },
   {
+    slug: "minimally-invasive-surgery",
+    name: "Minimally Invasive Surgery (MIS)",
+    aliases: ["Minimally Invasive Surgery", "MIS (Minimally Invasive Surgery)"],
+    heading: "Minimally Invasive Foot Surgery in St. Augustine, FL",
+    intro:
+      "Is a painful bunion making it hard to find comfortable shoes? Does foot pain keep you from walking as far as you used to? At All About Your Health, a podiatry evaluation can help you understand what’s causing your pain and whether a minimally invasive procedure may be appropriate for you.",
+    specialty: "Podiatry",
+    tagline: "Surgical evaluation for painful foot conditions",
+    summary:
+      "Learn whether minimally invasive foot surgery may be an option for persistent foot pain or a painful bunion.",
+    seo: {
+      title: "Minimally Invasive Foot Surgery in St. Augustine, FL",
+      description:
+        "Explore minimally invasive foot surgery in St. Augustine, FL. Request a podiatry evaluation for painful bunions or persistent foot pain.",
+    },
+    heroImage: "/servicesimg/shutterstock_1954781626-2048x1365.jpg",
+    facts: [],
+    sidebar: {
+      title: "Living with foot pain?",
+      text: "A podiatry evaluation can help you understand your options, surgical and nonsurgical.",
+    },
+    sections: [
+      {
+        id: "what-is-mis",
+        title: "What is minimally invasive foot surgery?",
+        paragraphs: [
+          "Minimally invasive surgery, often called MIS, uses small incisions and specialized instruments. For some bunion corrections, the surgeon uses X-ray guidance to reposition the bones through these incisions. The most appropriate procedure depends on the shape and alignment of your foot, your symptoms, and your overall health.",
+        ],
+        sources: [
+          {
+            label: "FootCareMD",
+            href: "https://www.footcaremd.org/foot-and-ankle-treatments/toes/minimally-invasive-bunion-surgery",
+          },
+        ],
+      },
+      {
+        id: "when-to-schedule",
+        title: "When should you schedule a podiatry evaluation?",
+        paragraphs: [
+          "An evaluation is a good first step if a painful bump at the base of your big toe rubs against your shoes, if foot pain limits walking or standing, or if wider shoes and padding provide too little relief. For a painful bunion, surgery may be considered when symptoms continue to interfere with daily activities despite nonsurgical care.",
+        ],
+        sources: [
+          { label: "FootCareMD", href: "https://www.footcaremd.org/foot-and-ankle-conditions/toes/bunions" },
+        ],
+      },
+      {
+        id: "consultation",
+        title: "What to expect at your consultation",
+        paragraphs: [
+          "Your podiatrist will ask where it hurts, which activities make it worse, and what you’ve already tried. For a suspected bunion, the evaluation may include standing X-rays to assess bone and joint alignment. If surgery is an option, ask which procedure fits your condition, what risks apply to you, and how recovery could affect work, driving, and daily activities.",
+        ],
+        sources: [
+          {
+            label: "FootCareMD",
+            href: "https://www.footcaremd.org/foot-and-ankle-treatments/toes/minimally-invasive-bunion-surgery",
+          },
+        ],
+      },
+      {
+        id: "recovery",
+        title: "What is recovery like?",
+        paragraphs: [
+          "Recovery depends on the procedure and how you heal. After some minimally invasive bunion procedures, you may be able to walk in a protective surgical shoe if your surgeon clears you to do so. Swelling can last for months, and returning to regular shoes can take time. Ask when you can safely put weight on your foot and resume your usual activities.",
+        ],
+        sources: [
+          {
+            label: "FootCareMD",
+            href: "https://www.footcaremd.org/foot-and-ankle-treatments/toes/minimally-invasive-bunion-surgery",
+          },
+        ],
+      },
+      {
+        id: "risks",
+        title: "Are there risks with minimally invasive bunion surgery?",
+        paragraphs: [
+          "Possible risks include infection, nerve irritation, delayed or incomplete bone healing, and the bunion returning. Your surgeon can explain how these risks apply to the procedure you’re considering.",
+        ],
+        sources: [
+          {
+            label: "FootCareMD",
+            href: "https://www.footcaremd.org/foot-and-ankle-treatments/toes/minimally-invasive-bunion-surgery",
+          },
+        ],
+      },
+      {
+        id: "request-consultation",
+        title: "Request a foot surgery consultation in St. Augustine",
+        paragraphs: [
+          "If foot pain is limiting what you do each day, schedule a podiatry evaluation at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
     slug: "wound-care",
     name: "Wound Care",
     specialty: "Wound Care",
@@ -492,11 +598,12 @@ export const services: Service[] = [
     name: "Vein & Vascular Care",
     specialty: "Podiatry",
     tagline: "Vein and vascular care in St. Augustine",
-    summary: "Detailed information about our vein and vascular care is coming soon.",
+    summary:
+      "Evaluation for recurring ankle swelling, aching legs, and circulation concerns affecting the feet and lower legs.",
     seo: {
-      title: "Vein & Vascular Care in St. Augustine",
+      title: "Vein & Vascular Care in St. Augustine, FL",
       description:
-        "Vein and vascular care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Get recurring ankle swelling, aching legs, walking cramps, or poor foot circulation evaluated at All About Your Health in St. Augustine, FL.",
     },
     heroImage: "/servicesimg/Clinical IV Catheter Insertion.webp",
     facts: [],
@@ -504,20 +611,59 @@ export const services: Service[] = [
       title: "Questions about vein health?",
       text: "Our team can evaluate your symptoms and build a treatment plan around you.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "symptoms",
+        title: "Symptoms worth getting checked",
+        paragraphs: [
+          "Veins carry blood back to the heart. When blood pools in the leg veins, it can contribute to swelling, heaviness, or aching. Arteries carry blood to your legs and feet. Reduced blood flow through the arteries can cause calf cramps during walking or make a foot wound harder to heal. Several conditions can cause similar symptoms, so an exam can help guide the next step.",
+        ],
+        sources: [
+          { label: "NHLBI", href: "https://www.nhlbi.nih.gov/health/peripheral-artery-disease/symptoms" },
+        ],
+      },
+      {
+        id: "evaluation",
+        title: "What to expect at your evaluation",
+        paragraphs: [
+          "Your provider will ask when your symptoms started and what makes them better or worse. They may check your skin, swelling, foot pulses, and any wounds. Depending on the findings, your provider may discuss foot care, wound care, additional testing, or evaluation by a vascular specialist.",
+          "If you have diabetes and notice a new blister, cut, or sore on your foot, contact a healthcare provider promptly, even if it doesn’t hurt.",
+          "If you already have an open or slow-healing wound, learn more about our [Wound Care services](/services/wound-care).",
+        ],
+        sources: [
+          { label: "NHLBI", href: "https://www.nhlbi.nih.gov/health/peripheral-artery-disease/diagnosis" },
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/about/about-diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "urgent-care",
+        title: "When to seek urgent care",
+        alert: [
+          "Seek urgent medical care for sudden, unexplained swelling in one leg, especially if it comes with calf pain, warmth, or skin discoloration. Call 911 for sudden shortness of breath or chest pain.",
+          "Call 911 if your foot suddenly becomes cold, pale or blue, or loses feeling.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/blood-clots/about/" },
+          { label: "NHLBI", href: "https://www.nhlbi.nih.gov/health/peripheral-artery-disease/living-with" },
+        ],
+      },
+    ],
     providerSlug: "rosana-rodriguez",
   },
   {
     slug: "neuropathy",
     name: "Neuropathy",
+    heading: "Neuropathy Care in St. Augustine, FL",
+    intro:
+      "Do your feet burn at night, tingle when you walk, or feel numb inside your shoes? At All About Your Health, a podiatry evaluation can help you understand what may be causing these symptoms and how to protect your feet if you’re losing sensation.",
     specialty: "Podiatry",
-    tagline: "Neuropathy care in St. Augustine",
-    summary: "Detailed information about our neuropathy care is coming soon.",
+    tagline: "Evaluation for numbness, tingling, and burning in the feet",
+    summary:
+      "Podiatry evaluation for burning, tingling, numb feet, and diabetes-related loss of sensation.",
     seo: {
-      title: "Neuropathy Treatment in St. Augustine",
+      title: "Neuropathy Care in St. Augustine, FL",
       description:
-        "Neuropathy care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Get burning, tingling, or numb feet evaluated at All About Your Health. Request a neuropathy care appointment in St. Augustine, FL.",
     },
     heroImage: "/servicesimg/Neuropathy.jpg",
     facts: [],
@@ -525,8 +671,1004 @@ export const services: Service[] = [
       title: "Numbness or tingling in your feet?",
       text: "Our team can evaluate your symptoms and build a treatment plan around you.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "what-is-neuropathy",
+        title: "What is peripheral neuropathy?",
+        paragraphs: [
+          "Peripheral neuropathy happens when nerves outside the brain and spinal cord are damaged or affected. In the feet, it can cause burning pain, pins and needles, or reduced feeling. Diabetes is a common cause. Other possible causes include vitamin B12 deficiency, certain medications, and nerve compression. Finding the cause helps guide care.",
+        ],
+        sources: [
+          {
+            label: "NINDS",
+            href: "https://www.ninds.nih.gov/health-information/disorders/peripheral-neuropathy",
+          },
+        ],
+      },
+      {
+        id: "symptoms",
+        title: "Symptoms worth getting checked",
+        bullets: [
+          "Burning or sharp pain in your toes or feet, especially at night",
+          "Tingling or a pins-and-needles feeling that keeps coming back",
+          "Numbness or difficulty feeling heat, cold, or pressure",
+          "Pain from light touch, such as a bedsheet brushing your toes",
+          "Feeling less steady when standing or walking",
+        ],
+        afterBullets: [
+          "Reduced sensation can make a blister, cut, or sore easy to miss. A foot exam can help identify loss of protective sensation and areas that may be vulnerable to injury.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "podiatry-visit",
+        title: "What to expect at your podiatry visit",
+        paragraphs: [
+          "Your podiatrist will ask when your symptoms began, whether they affect one or both feet, and how they affect walking or sleep. The exam may include checking your skin and foot pulses and testing how well you feel light pressure or vibration. Depending on the findings, your provider may discuss footwear, daily foot checks, or further evaluation with your primary care team.",
+        ],
+        sources: [
+          {
+            label: "NIDDK",
+            href: "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies/peripheral-neuropathy",
+          },
+        ],
+      },
+      {
+        id: "protect-your-feet",
+        title: "How to protect your feet if you have diabetes",
+        paragraphs: [
+          "Check your feet daily, including the soles and between your toes. Use a mirror or ask someone to help if you have trouble seeing the bottoms of your feet. Wear well-fitting shoes and check inside them before putting them on. Contact your healthcare provider promptly if you find a new blister, cut, or sore, even if it doesn’t hurt.",
+          "Related service: [Wound Care](/services/wound-care)",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "request-evaluation",
+        title: "Request a neuropathy evaluation in St. Augustine",
+        paragraphs: [
+          "If burning, tingling, or numbness keeps coming back, schedule a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "lymphedema",
+    name: "Lymphedema",
+    heading: "Lymphedema Care in St. Augustine, FL",
+    intro: [
+      "Do your shoes feel tighter by the end of the day? Does your ankle keep swelling, or does your leg feel heavy when you walk? If swelling keeps coming back or never fully goes away, an evaluation can help you understand what may be causing it.",
+      "At All About Your Health, our St. Augustine podiatry team evaluates swelling that affects your feet and lower legs and helps you determine the next step.",
+    ],
+    specialty: "Podiatry",
+    tagline: "Evaluation for persistent foot, ankle, and lower-leg swelling",
+    summary:
+      "Podiatry evaluation for persistent foot, ankle, and lower-leg swelling, with guidance on next steps.",
+    seo: {
+      title: "Lymphedema Care in St. Augustine, FL",
+      description:
+        "Get persistent foot, ankle, or leg swelling evaluated at All About Your Health. Request a lymphedema care appointment in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Lymphedema.jpg",
+    facts: [],
+    sidebar: {
+      title: "Swelling that keeps coming back?",
+      text: "Our team can evaluate your swelling and help you determine the next step.",
+    },
+    sections: [
+      {
+        id: "what-is-lymphedema",
+        title: "What is lymphedema?",
+        paragraphs: [
+          "Lymphedema is swelling caused by a buildup of lymph fluid. It develops when the lymphatic system has trouble draining fluid from tissues. Some people are born with differences in their lymphatic system. Others develop lymphedema after surgery, radiation, or an infection. Persistent swelling can also have other causes, so a medical evaluation helps determine what’s behind it.",
+        ],
+        sources: [{ label: "NHS", href: "https://www.nhs.uk/conditions/lymphoedema/" }],
+      },
+      {
+        id: "symptoms",
+        title: "Symptoms worth getting checked",
+        bullets: [
+          "Swelling in the foot, ankle, or lower leg that persists or keeps returning",
+          "Shoes or socks that feel tighter as the day goes on",
+          "A heavy, tight, or achy feeling in the affected leg",
+          "Stiffness or difficulty moving the ankle",
+          "Skin that gradually becomes thicker or firmer",
+        ],
+        afterBullets: [
+          "Swelling may come and go at first and become more persistent over time. Tell your provider when it started, whether it affects one or both legs, and whether it changes throughout the day.",
+        ],
+        sources: [{ label: "NHS", href: "https://www.nhs.uk/conditions/lymphoedema/" }],
+      },
+      {
+        id: "evaluation",
+        title: "What to expect at your evaluation",
+        paragraphs: [
+          "Your provider may ask about prior surgery, radiation, infections, and other medical conditions. The exam may include looking at the location and extent of the swelling, checking the skin for changes or open areas, and measuring the affected leg. Depending on the findings, your provider may recommend further testing or referral to a lymphedema specialist.",
+        ],
+        sources: [{ label: "NHS", href: "https://www.nhs.uk/conditions/lymphoedema/" }],
+      },
+      {
+        id: "management",
+        title: "How is lymphedema managed?",
+        paragraphs: [
+          "Care focuses on controlling swelling, protecting the skin, and helping you stay mobile. A treatment plan may include properly fitted compression garments or bandaging, exercises, daily skin care, and a specialized technique called manual lymphatic drainage. Ask your provider whether compression is appropriate for you and which type and fit to use.",
+          "Related service: [Wound Care](/services/wound-care)",
+        ],
+        sources: [{ label: "NHS", href: "https://www.nhs.uk/conditions/lymphoedema/treatment/" }],
+      },
+      {
+        id: "urgent-care",
+        title: "When to seek urgent care",
+        alert: [
+          "Seek urgent medical care for sudden, unexplained swelling in one leg, especially if it comes with pain, warmth, or skin discoloration. A blood clot can cause these symptoms. Call 911 if you develop sudden shortness of breath or chest pain.",
+          "If swollen skin becomes hot, painful, or increasingly red, or you develop a fever, seek prompt medical care. These can be signs of a skin infection called cellulitis.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/blood-clots/about/" },
+          { label: "NHS", href: "https://www.nhs.uk/conditions/Cellulitis/" },
+        ],
+      },
+      {
+        id: "request-evaluation",
+        title: "Request a swelling evaluation in St. Augustine",
+        paragraphs: [
+          "If recurring swelling makes it harder to wear shoes, walk comfortably, or care for your skin, schedule a podiatry evaluation at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "dermatology",
+    name: "Dermatology",
+    heading: "Foot Dermatology in St. Augustine, FL",
+    intro:
+      "Itchy skin between your toes, a toenail that’s getting thicker, or a rough spot that hurts when you walk can make everyday activities uncomfortable. At All About Your Health, a podiatry evaluation can help you understand what’s causing a skin or toenail change and what care may help.",
+    specialty: "Podiatry",
+    tagline: "Skin and toenail care for your feet",
+    summary: "Podiatry evaluations for foot rashes, toenail changes, and painful spots on the soles.",
+    seo: {
+      title: "Foot Dermatology in St. Augustine, FL",
+      description:
+        "Get itchy, peeling feet, thick toenails, or painful spots on your soles evaluated at All About Your Health in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Dermatology.jpg",
+    facts: [],
+    sidebar: {
+      title: "Skin or toenail change bothering you?",
+      text: "Our podiatry team can examine it and discuss what care may help.",
+    },
+    sections: [
+      {
+        id: "concerns",
+        title: "Foot skin and toenail concerns we evaluate",
+        subsections: [
+          {
+            title: "Itchy, peeling, or cracked skin",
+            text: "Athlete’s foot can cause itching, flaking, or cracks between the toes or on the soles. If the rash keeps coming back or worsens despite over-the-counter care, an exam can help determine what’s causing it.",
+            source: { label: "AAD", href: "https://www.aad.org/public/diseases/a-z/athletes-foot-prevent" },
+          },
+          {
+            title: "Thick, discolored, or brittle toenails",
+            text: "A toenail that turns yellow, thickens, or starts to crumble may have a fungal infection. Other conditions can also change how a nail looks. An evaluation helps guide the next step, especially if the nail is painful or makes shoes uncomfortable.",
+            source: { label: "AAD", href: "https://www.aad.org/public/diseases/a-z/nail-fungus-symptoms" },
+          },
+          {
+            title: "Rough or painful spots on the sole",
+            text: "A plantar wart can feel like a rough patch or a small bump on the bottom of your foot. If a spot hurts when you stand or walk, an exam can help distinguish a wart from a callus or another skin concern.",
+            source: { label: "AAD", href: "https://www.aad.org/public/diseases/a-z/warts-symptoms" },
+          },
+        ],
+      },
+      {
+        id: "your-visit",
+        title: "What to expect at your visit",
+        paragraphs: [
+          "Your podiatrist will ask when the change started, whether it has spread or become painful, and what you’ve tried so far. They’ll examine the affected skin or nail and discuss the next step, which may include home care, further testing, or a referral.",
+        ],
+      },
+      {
+        id: "get-checked-promptly",
+        title: "When to get a skin or nail change checked promptly",
+        paragraphs: [
+          "If you have diabetes and notice a new cut, blister, or sore on your foot, contact your healthcare provider promptly, even if it doesn’t hurt. Reduced sensation can make a foot injury easy to miss.",
+          "If you notice a new or changing dark streak under a toenail or a spot on your foot that changes in size, shape, or color, schedule an appointment promptly with a dermatologist.",
+          "Related service: [Wound Care](/services/wound-care)",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+          {
+            label: "AAD",
+            href: "https://www.aad.org/public/everyday-care/nail-care-secrets/basics/nail-changes-dermatologist-should-examine",
+          },
+        ],
+      },
+      {
+        id: "request-evaluation",
+        title: "Request a foot skin or toenail evaluation",
+        paragraphs: [
+          "If an itchy rash, painful spot, or toenail change keeps bothering you, schedule a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "physical-therapy",
+    name: "Physical Therapy",
+    heading: "Physical Therapy for Foot & Ankle Conditions in St. Augustine, FL",
+    intro:
+      "Does heel pain make your first steps in the morning uncomfortable? Does your ankle still feel weak or unsteady after a sprain? Physical therapy can help you work toward everyday goals, from standing comfortably at work to getting back to your regular walks. At All About Your Health, you can request an evaluation to discuss whether rehabilitation fits your foot or ankle care plan.",
+    specialty: "Podiatry",
+    tagline: "Rehabilitation for pain, stiffness, and difficulty walking",
+    summary:
+      "Foot and ankle rehabilitation guidance for heel pain, ankle sprains, stiffness, and difficulty walking.",
+    seo: {
+      title: "Foot & Ankle Physical Therapy in St. Augustine, FL",
+      description:
+        "Explore physical therapy for heel pain, ankle sprains, and Achilles pain. Request a foot or ankle evaluation in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Physical-Therapy-Stock-photo-1536x1024.jpg",
+    facts: [],
+    sidebar: {
+      title: "Pain or stiffness holding you back?",
+      text: "Request an evaluation to discuss whether rehabilitation fits your foot or ankle care plan.",
+    },
+    sections: [
+      {
+        id: "when-pt-may-help",
+        title: "When physical therapy may help",
+        subsections: [
+          {
+            title: "Ankle sprains and ongoing instability",
+            text: "Rehabilitation may include exercises to regain ankle movement, rebuild strength, and improve balance.",
+            source: { label: "Choose PT", href: "https://www.choosept.com/guide/physical-therapy-guide-ankle-sprain" },
+          },
+          {
+            title: "Plantar fasciitis and heel pain",
+            text: "When plantar fasciitis is the cause, a physical therapist may recommend exercises and changes to footwear or daily activity.",
+            source: { label: "Choose PT", href: "https://www.choosept.com/guide/physical-therapy-guide-plantar-fasciitis" },
+          },
+          {
+            title: "Achilles tendon pain and stiffness",
+            text: "A rehabilitation plan may use progressively more challenging exercises to help the tendon tolerate activities such as walking, climbing stairs, or running.",
+            source: {
+              label: "Choose PT",
+              href: "https://www.choosept.com/guide/physical-therapy-guide-achilles-tendon-injuries-tendinopathy",
+            },
+          },
+          {
+            title: "Recovery after foot or ankle surgery",
+            text: "If your surgeon recommends physical therapy, your plan should follow their instructions about when to put weight on the foot and which movements are safe.",
+            source: {
+              label: "FootCareMD",
+              href: "https://www.footcaremd.org/resources/how-to-help/how-to-prepare-for-foot-or-ankle-surgery-part-3",
+            },
+          },
+        ],
+      },
+      {
+        id: "pt-evaluation",
+        title: "What to expect at a physical therapy evaluation",
+        paragraphs: [
+          "A physical therapist may look at how you walk and check your ankle movement, strength, and balance. You’ll discuss which activities are difficult and what you want to get back to doing. Based on the exam, your plan may include mobility exercises, strengthening, balance practice, and exercises to do at home.",
+          "Related services: [Plantar Fasciitis](/services/plantar-fasciitis) · [Achilles Tendonitis](/services/achilles-tendonitis)",
+        ],
+        sources: [{ label: "Choose PT", href: "https://www.choosept.com/guide/physical-therapy-guide-ankle-sprain" }],
+      },
+      {
+        id: "request-evaluation",
+        title: "Request a foot or ankle evaluation in St. Augustine",
+        paragraphs: [
+          "If pain, stiffness, or weakness is keeping you from your usual activities, contact All About Your Health to discuss your next step. Our office is at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "bunions",
+    name: "Bunions",
+    heading: "Bunion Treatment in St. Augustine, FL",
+    intro:
+      "Does a bump near your big toe rub against your shoes? Is your big toe leaning toward the next toe, or does the joint ache after a long day on your feet? At All About Your Health, our podiatry team can evaluate the joint, explain what’s causing your discomfort, and help you choose a care plan that fits your daily activities.",
+    specialty: "Podiatry",
+    tagline: "Care for painful bunions and big toe joint discomfort",
+    summary:
+      "Podiatry care for painful bunions, crowded toes, and big toe joint discomfort when walking or wearing shoes.",
+    seo: {
+      title: "Bunion Treatment in St. Augustine, FL",
+      description:
+        "Get bunion pain and big toe joint discomfort evaluated at All About Your Health in St. Augustine, FL. Explore your care options and request a visit.",
+    },
+    heroImage: "/servicesimg/Bunion.jpg",
+    facts: [],
+    sidebar: {
+      title: "Bunion pain slowing you down?",
+      text: "Our podiatry team can evaluate the joint and help you choose a care plan that fits your daily activities.",
+    },
+    sections: [
+      {
+        id: "what-is-a-bunion",
+        title: "What is a bunion?",
+        paragraphs: [
+          "A bunion is a bony bump on the inside of the foot at the base of the big toe. It develops when the bones around the joint shift and the big toe angles toward the smaller toes. The bump can become irritated when shoes press against it, and the joint may hurt as it bends with each step.",
+        ],
+        sources: [{ label: "OrthoInfo", href: "https://www.orthoinfo.org/bodypart/foot-ankle/bunions/" }],
+      },
+      {
+        id: "when-to-see-a-podiatrist",
+        title: "When should you see a podiatrist?",
+        bullets: [
+          "The bump is tender, swollen, or regularly rubs against your shoes.",
+          "Your big toe is crowding or overlapping the next toe.",
+          "Walking, standing, or exercising brings on big toe joint pain.",
+          "Wider shoes help a little, but pain still limits your usual activities.",
+        ],
+        afterBullets: [
+          "A bunion can cause discomfort around the bump or in the smaller toes as they become crowded. An evaluation can help identify where the pain is coming from and which options may help.",
+        ],
+        sources: [{ label: "FootCareMD", href: "https://www.footcaremd.org/foot-and-ankle-conditions/toes/bunions" }],
+      },
+      {
+        id: "bunion-evaluation",
+        title: "What to expect at your bunion evaluation",
+        paragraphs: [
+          "Your podiatrist will ask which shoes and activities make the pain worse, examine your toe alignment, and check how the joint moves. Standing X-rays may help show how the bones line up when you put weight on your foot. Your provider can use those findings to discuss treatment options.",
+        ],
+        sources: [{ label: "FootCareMD", href: "https://www.footcaremd.org/foot-and-ankle-conditions/toes/bunions" }],
+      },
+      {
+        id: "nonsurgical-care",
+        title: "Can a bunion be treated without surgery?",
+        paragraphs: [
+          "Many people find relief with shoes that have more room around the toes, protective padding, or inserts. These options can reduce pressure and make walking more comfortable. The underlying bone alignment remains the same.",
+        ],
+        sources: [{ label: "OrthoInfo", href: "https://www.orthoinfo.org/bodypart/foot-ankle/bunions/" }],
+      },
+      {
+        id: "bunion-surgery",
+        title: "When is bunion surgery considered?",
+        paragraphs: [
+          "Surgery may be an option if pain continues despite nonsurgical care and makes it difficult to walk, wear comfortable shoes, or do everyday activities. The goal is to relieve pain and improve function by correcting the alignment. The appropriate procedure depends on your exam, X-rays, and the condition of the joint.",
+        ],
+        sources: [{ label: "FootCareMD", href: "https://www.footcaremd.org/foot-and-ankle-conditions/toes/bunions" }],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule a bunion evaluation in St. Augustine",
+        paragraphs: [
+          "If big toe pain is making it hard to find comfortable shoes or stay active, request a visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "ingrown-toenail",
+    name: "Ingrown Toenail",
+    heading: "Ingrown Toenail Treatment in St. Augustine, FL",
+    intro:
+      "Does the corner of your toenail hurt when you put on shoes or take a step? Is the skin beside it swollen or tender? At All About Your Health, our podiatry team can examine your toe, check for signs of infection, and discuss treatment based on how severe the problem is and whether it keeps coming back.",
+    specialty: "Podiatry",
+    tagline: "Care for painful and recurring ingrown toenails",
+    summary:
+      "Podiatry care for painful or recurring ingrown toenails that make walking or wearing shoes uncomfortable.",
+    seo: {
+      title: "Ingrown Toenail Treatment in St. Augustine, FL",
+      description:
+        "Get care for a painful, swollen, or recurring ingrown toenail at All About Your Health. Request a podiatry visit in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Ingrown-Toe-Nail.jpg",
+    facts: [],
+    sidebar: {
+      title: "Painful toenail?",
+      text: "Our podiatry team can examine your toe and discuss treatment based on how severe the problem is.",
+    },
+    sections: [
+      {
+        id: "what-is-an-ingrown-toenail",
+        title: "What is an ingrown toenail?",
+        paragraphs: [
+          "An ingrown toenail develops when the edge or corner of a nail grows into the surrounding skin. It most often affects the big toe. Shoes that crowd the toes, cutting the nail too short or rounding its corners, and injuring the toe can all contribute.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/ingrown-toenails/symptoms-causes/syc-20355903",
+          },
+        ],
+      },
+      {
+        id: "signs",
+        title: "Signs your toenail should be checked",
+        bullets: [
+          "Pain or tenderness along one side of the nail",
+          "Swelling or irritated skin around the nail edge",
+          "Toe pain that makes walking or wearing shoes uncomfortable",
+          "An ingrown nail that keeps coming back in the same spot",
+        ],
+        afterBullets: [
+          "Seek prompt medical care if pain is severe, you see pus, or redness or swelling is spreading. If you have diabetes or poor circulation, contact your healthcare provider promptly about an ingrown toenail, especially if the skin is broken or you notice signs of infection.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/ingrown-toenails/symptoms-causes/syc-20355903",
+          },
+        ],
+      },
+      {
+        id: "podiatry-visit",
+        title: "What to expect at your podiatry visit",
+        paragraphs: [
+          "Your podiatrist will examine the nail and surrounding skin and ask whether this has happened before. For a mild case, a provider may gently lift the nail edge to take pressure off the skin. For a more painful ingrown nail, a provider may numb the toe and remove the affected edge. If the same edge repeatedly grows into the skin, ask whether treating that part of the nail root could reduce the chance of recurrence.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/ingrown-toenails/diagnosis-treatment/drc-20355908",
+          },
+        ],
+      },
+      {
+        id: "prevention",
+        title: "How to reduce the chance of another ingrown toenail",
+        paragraphs: [
+          "Trim toenails straight across and avoid cutting them too short. Choose shoes with enough room for your toes, particularly during sports or long periods on your feet. If you have trouble seeing or reaching your toenails, ask your podiatrist about safe nail care.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/ingrown-toenails/symptoms-causes/syc-20355903",
+          },
+        ],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule an ingrown toenail evaluation in St. Augustine",
+        paragraphs: [
+          "If an ingrown toenail is making it hard to walk comfortably or keeps returning, request a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "heel-pain",
+    name: "Heel Pain",
+    heading: "Heel Pain Treatment in St. Augustine, FL",
+    intro:
+      "Do your first steps out of bed hurt? Does the back of your heel ache after a walk, or does heel pain build during a long shift? At All About Your Health, our podiatry team can evaluate where it hurts, what brings on the pain, and which treatment options fit the cause.",
+    specialty: "Podiatry",
+    tagline: "Evaluation and care for pain under or behind the heel",
+    summary: "Podiatry evaluation for heel pain that affects your first steps, walking, standing, or exercise.",
+    seo: {
+      title: "Heel Pain Treatment in St. Augustine, FL",
+      description:
+        "Get pain under or behind your heel evaluated at All About Your Health. Request a heel pain appointment with a podiatrist in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Heel-Pain.jpg",
+    facts: [],
+    sidebar: {
+      title: "Heel pain slowing you down?",
+      text: "Our podiatry team can evaluate where it hurts and which treatment options fit the cause.",
+    },
+    sections: [
+      {
+        id: "causes",
+        title: "What can cause heel pain?",
+        subsections: [
+          {
+            title: "Pain under the heel",
+            text: "Plantar fasciitis often causes pain with the first steps after getting out of bed or standing up after sitting. The pain may ease as you move and return after prolonged standing or walking.",
+            source: { label: "Choose PT", href: "https://www.choosept.com/guide/physical-therapy-guide-plantar-fasciitis" },
+          },
+          {
+            title: "Pain at the back of the heel",
+            text: "Achilles tendon irritation can cause tenderness or stiffness where the tendon meets the heel or just above it. Walking, climbing stairs, or running may make symptoms more noticeable.",
+            source: {
+              label: "Choose PT",
+              href: "https://www.choosept.com/guide/physical-therapy-guide-achilles-tendon-injuries-tendinopathy",
+            },
+          },
+          {
+            title: "Heel pain after an injury or increase in activity",
+            text: "A stress fracture is one possible cause. An exam can help determine whether imaging or other testing is needed.",
+            source: { label: "Mayo Clinic", href: "https://www.mayoclinic.org/symptoms/heel-pain/basics/causes/sym-20050788" },
+          },
+        ],
+      },
+      {
+        id: "heel-pain-evaluation",
+        title: "What to expect at your heel pain evaluation",
+        paragraphs: [
+          "Your podiatrist will ask when the pain started, where you feel it, and which shoes or activities make it worse. The exam may include checking for tenderness, assessing foot and ankle movement, and watching how you walk. If certain findings suggest a bone injury or another cause that needs a closer look, your provider may recommend imaging.",
+        ],
+      },
+      {
+        id: "treatment",
+        title: "How is heel pain treated?",
+        paragraphs: [
+          "Treatment depends on what’s causing the pain. For plantar fasciitis, your provider may discuss supportive footwear, inserts, or exercises to improve flexibility and strength. For Achilles tendon pain, care may involve adjusting activity and gradually rebuilding strength as the tendon tolerates more. Your provider can help you decide what to modify now and how to return to activities that matter to you.",
+        ],
+        sources: [
+          { label: "Choose PT (plantar fasciitis)", href: "https://www.choosept.com/guide/physical-therapy-guide-plantar-fasciitis" },
+          {
+            label: "Choose PT (Achilles)",
+            href: "https://www.choosept.com/guide/physical-therapy-guide-achilles-tendon-injuries-tendinopathy",
+          },
+        ],
+      },
+      {
+        id: "when-to-get-checked",
+        title: "When to get heel pain checked",
+        paragraphs: [
+          "Schedule a podiatry visit if heel pain keeps returning, persists despite reducing the activity that triggers it, or changes the way you walk.",
+        ],
+        alert: [
+          "Seek immediate medical care if you have severe heel pain after an injury, significant pain and swelling, or cannot walk or put weight on your foot.",
+        ],
+        afterBullets: [
+          "Related services: [Plantar Fasciitis](/services/plantar-fasciitis) · [Achilles Tendonitis](/services/achilles-tendonitis) · [Physical Therapy](/services/physical-therapy)",
+        ],
+        sources: [
+          { label: "Mayo Clinic", href: "https://www.mayoclinic.org/symptoms/heel-pain/basics/causes/sym-20050788" },
+        ],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule a heel pain evaluation in St. Augustine",
+        paragraphs: [
+          "If heel pain is making it hard to get through a workday, take a walk, or stay active, request a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "toenail-fungus",
+    name: "Toenail Fungus",
+    heading: "Toenail Fungus Treatment in St. Augustine, FL",
+    intro:
+      "Has a toenail turned yellow, grown thicker, or started to crumble? Maybe it catches on your socks or feels uncomfortable in shoes. At All About Your Health, our podiatry team can examine the nail, determine whether fungus may be causing the change, and discuss treatment options.",
+    specialty: "Podiatry",
+    tagline: "Evaluation and care for thick, discolored, or brittle toenails",
+    summary: "Podiatry evaluation and treatment guidance for thick, discolored, or brittle toenails.",
+    seo: {
+      title: "Toenail Fungus Treatment in St. Augustine, FL",
+      description:
+        "Get thick, yellow, or brittle toenails evaluated at All About Your Health. Explore toenail fungus treatment options in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Nail-Fungus-Stock.jpg",
+    facts: [],
+    sidebar: {
+      title: "Thick or discolored toenail?",
+      text: "Our podiatry team can examine the nail and discuss treatment options.",
+    },
+    sections: [
+      {
+        id: "what-it-looks-like",
+        title: "What does toenail fungus look like?",
+        paragraphs: [
+          "Toenail fungus, also called onychomycosis, can start as discoloration near the tip of a nail. Over time, the nail may thicken, become brittle, change shape, or lift from the skin underneath. Nail injuries and conditions such as psoriasis can cause similar changes, so an exam can help identify the cause.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/nail-fungus/symptoms-causes/syc-20353294",
+          },
+        ],
+      },
+      {
+        id: "toenail-evaluation",
+        title: "What to expect at your toenail evaluation",
+        paragraphs: [
+          "Your podiatrist will look at the affected nail and surrounding skin and ask when the change started, whether it hurts, and what you’ve already tried. If the cause is unclear, a nail clipping or scraping may be tested before treatment is recommended.",
+        ],
+        sources: [{ label: "AAD", href: "https://www.aad.org/public/diseases/a-z/nail-fungus-treatment" }],
+      },
+      {
+        id: "treatment",
+        title: "How is toenail fungus treated?",
+        paragraphs: [
+          "If a fungal infection is confirmed, your provider may discuss a prescription treatment applied directly to the nail or an oral antifungal. The choice depends on how much of the nail is affected, your medical history, and any medications you take. Improvement takes time because the damaged part of the nail has to grow out. Look for healthier growth starting at the base of the nail.",
+        ],
+        sources: [{ label: "AAD", href: "https://www.aad.org/public/diseases/a-z/nail-fungus-treatment" }],
+      },
+      {
+        id: "when-to-get-checked",
+        title: "When should you get a toenail checked?",
+        paragraphs: [
+          "Schedule an evaluation if the nail keeps thickening, becomes painful in shoes, or lifts from the nail bed. If you have diabetes or poor circulation, contact your healthcare provider promptly if you notice a sore, broken skin, or signs of infection around the nail.",
+          "Related services: [Foot Dermatology](/services/dermatology) · [Ingrown Toenail](/services/ingrown-toenail)",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/diabetes/in-depth/amputation-and-diabetes/art-20048262",
+          },
+        ],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule a toenail evaluation in St. Augustine",
+        paragraphs: [
+          "If a thick or discolored toenail is bothering you, request a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "pediatric-podiatry",
+    name: "Pediatric Podiatry",
+    heading: "Pediatric Podiatry in St. Augustine, FL",
+    intro:
+      "Does your child complain of heel pain after practice, avoid certain shoes, or walk with their toes pointed inward? At All About Your Health, a pediatric podiatry visit can help you understand what’s typical as children grow and what may need further evaluation or treatment.",
+    specialty: "Podiatry",
+    tagline: "Foot and ankle care for children and teens",
+    summary:
+      "Foot and ankle evaluations for children and teens with heel pain, flat feet, walking concerns, or ingrown toenails.",
+    seo: {
+      title: "Pediatric Podiatry in St. Augustine, FL",
+      description:
+        "Get children’s heel pain, flat feet, walking concerns, and ingrown toenails evaluated at All About Your Health in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Pediatric Podiatry.jpg",
+    facts: [],
+    sidebar: {
+      title: "Concerned about your child’s feet?",
+      text: "Our podiatry team can help you understand what’s typical as children grow and what may need care.",
+    },
+    sections: [
+      {
+        id: "common-concerns",
+        title: "Common foot concerns in children and teens",
+        subsections: [
+          {
+            title: "Heel pain during sports",
+            text: "Heel pain that returns with running or jumping can come from irritation of the heel growth plate, called Sever’s disease. It can occur during growth spurts, especially in active children. An evaluation can help identify the cause and guide a return to activity.",
+            source: { label: "AAOS", href: "https://www.orthoinfo.org/bodypart/foot-ankle/severs-disease/" },
+          },
+          {
+            title: "Flat feet",
+            text: "Flexible flat feet are common in children. The arches may flatten when your child stands and reappear when they sit or stand on tiptoe. Painless flexible flat feet usually need no treatment. If your child has foot pain, stiffness, or trouble keeping up during play, schedule an evaluation.",
+            source: { label: "AAOS", href: "https://www.orthoinfo.org/bodypart/foot-ankle/flexible-flatfoot-in-children" },
+          },
+          {
+            title: "Feet that turn inward when walking",
+            text: "Intoeing means one or both feet point inward when a child walks or runs. It often improves with growth. If the change comes with pain, swelling, or a limp, have your child evaluated.",
+            source: { label: "AAOS", href: "https://www.orthoinfo.org/bodypart/foot-ankle/intoeing/" },
+          },
+          {
+            title: "Painful or ingrown toenails",
+            text: "A tender or swollen nail edge can make shoes uncomfortable. Tight footwear, trimming nails too short, or a toe injury can contribute. If the problem keeps coming back, or you notice pus or spreading redness, contact a healthcare provider promptly.",
+            source: {
+              label: "Mayo Clinic",
+              href: "https://www.mayoclinic.org/diseases-conditions/ingrown-toenails/symptoms-causes/syc-20355903",
+            },
+          },
+        ],
+      },
+      {
+        id: "childs-visit",
+        title: "What to expect at your child’s visit",
+        paragraphs: [
+          "Your podiatrist will ask when the concern started and whether it affects school, sports, or play. Depending on the symptoms, they may watch your child walk, check how the feet and ankles move, and look at how their shoes fit. Bring your child’s everyday shoes or sports shoes if pain tends to show up in a particular pair.",
+          "Next steps depend on what the exam shows. They may include monitoring a painless change as your child grows, adjusting footwear or activity, or arranging further evaluation when needed.",
+        ],
+      },
+      {
+        id: "immediate-care",
+        title: "When to seek immediate care",
+        alert: [
+          "Seek immediate medical care if your child suddenly can’t walk or put weight on the foot, has severe pain after an injury, or has a limp along with fever and a painful or swollen joint.",
+        ],
+        afterBullets: [
+          "Related services: [Heel Pain](/services/heel-pain) · [Ingrown Toenail](/services/ingrown-toenail)",
+        ],
+        sources: [{ label: "NHS", href: "https://www.nhs.uk/symptoms/limp-in-children/" }],
+      },
+      {
+        id: "schedule-visit",
+        title: "Schedule a pediatric podiatry visit in St. Augustine",
+        paragraphs: [
+          "If your child’s foot or ankle discomfort keeps coming back or interferes with daily activities, request a visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "orthotics",
+    name: "Orthotics",
+    heading: "Foot Orthotics in St. Augustine, FL",
+    intro:
+      "Do your arches ache after a long shift? Does heel pain come back on longer walks? At All About Your Health, our podiatry team can evaluate where your foot hurts, how you walk, and what you wear on your feet to help determine whether an insert or custom orthotic may help.",
+    specialty: "Podiatry",
+    tagline: "Shoe insert evaluations for foot support, cushioning, and pressure relief",
+    summary:
+      "Podiatry evaluations to help you choose shoe inserts or custom orthotics based on how your feet feel and move.",
+    seo: {
+      title: "Foot Orthotics in St. Augustine, FL",
+      description:
+        "Explore shoe inserts and custom foot orthotics for heel pain, arch discomfort, or pressure points at All About Your Health in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Orthotics.jpg",
+    facts: [],
+    sidebar: {
+      title: "Wondering if inserts could help?",
+      text: "Our podiatry team can evaluate your feet and shoes and help you choose the right support.",
+    },
+    sections: [
+      {
+        id: "what-are-orthotics",
+        title: "What are foot orthotics?",
+        paragraphs: [
+          "Foot orthotics are devices worn inside your shoes. Depending on their design, they can support the foot, cushion sensitive areas, or redistribute pressure when you stand and walk. Some are firmer to guide foot movement. Others are softer to cushion a tender heel, a painful callus, or another area that needs pressure relief.",
+        ],
+        sources: [
+          {
+            label: "APMA",
+            href: "https://www.apma.org/patients-and-the-public/conditions-affecting-the-foot-and-ankle/prescription-custom-orthotics-and-shoe-inserts/",
+          },
+        ],
+      },
+      {
+        id: "when-orthotics-help",
+        title: "When might an insert or orthotic help?",
+        intro: "An evaluation may be helpful if you have:",
+        bullets: [
+          "Heel or arch pain that returns during walking or standing",
+          "Discomfort associated with flat feet or high arches",
+          "A painful callus or a spot that feels sore under pressure",
+          "Foot fatigue during work, long walks, or exercise",
+          "An insert that shifts in your shoe, feels too bulky, or gives you too little support",
+        ],
+        afterBullets: [
+          "For conditions such as plantar fasciitis, an insert may be one part of care alongside footwear changes, exercises, or adjustments to activity.",
+        ],
+        sources: [{ label: "Choose PT", href: "https://www.choosept.com/guide/physical-therapy-guide-plantar-fasciitis" }],
+      },
+      {
+        id: "otc-vs-custom",
+        title: "Over-the-counter inserts and custom orthotics",
+        subsectionGrid: true,
+        subsections: [
+          {
+            title: "Over-the-counter inserts",
+            text: "Ready-made inserts come in standard sizes and offer different levels of cushioning or arch support. A podiatrist may suggest starting here if a ready-made insert meets your needs.",
+          },
+          {
+            title: "Custom orthotics",
+            text: "Prescription devices are made for your feet after an evaluation. They may be considered when your foot shape, movement, or pressure points call for more specific support or cushioning.",
+          },
+        ],
+        afterBullets: [
+          "The choice depends on your symptoms, the fit of your shoes, and what the device needs to do for you.",
+        ],
+        sources: [
+          {
+            label: "APMA",
+            href: "https://www.apma.org/patients-and-the-public/conditions-affecting-the-foot-and-ankle/prescription-custom-orthotics-and-shoe-inserts/",
+          },
+        ],
+      },
+      {
+        id: "orthotics-evaluation",
+        title: "What to expect at your orthotics evaluation",
+        paragraphs: [
+          "Your podiatrist will ask when the discomfort starts and which shoes or activities make it worse. They may check your foot shape and ankle movement, watch you walk, and look for areas of rubbing or pressure. Bring the shoes you wear most often and any inserts you already use. That lets your provider see how much room you have in your shoes and what support you’re already getting.",
+          "Related services: [Heel Pain](/services/heel-pain) · [Plantar Fasciitis](/services/plantar-fasciitis)",
+        ],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule an orthotics evaluation in St. Augustine",
+        paragraphs: [
+          "If foot discomfort keeps cutting your walks short or makes it harder to get through a shift, request a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "diabetic-foot-care",
+    name: "Diabetic Foot Care",
+    heading: "Diabetic Foot Care in St. Augustine, FL",
+    intro:
+      "A blister from a new pair of shoes can be easy to miss when you have reduced feeling in your feet. At All About Your Health, our podiatry team checks for changes in sensation, circulation, skin, and toenails and helps you build a foot care routine you can follow at home.",
+    specialty: "Podiatry",
+    tagline: "Routine foot exams, preventive care, and evaluation of foot concerns",
+    summary:
+      "Routine foot exams and preventive care for people with diabetes, including checks for skin changes, reduced sensation, and pressure spots.",
+    seo: {
+      title: "Diabetic Foot Care in St. Augustine, FL",
+      description:
+        "Schedule a diabetic foot exam in St. Augustine, FL. All About Your Health offers preventive foot care and evaluations for numbness, sores, and nail concerns.",
+    },
+    heroImage: "/servicesimg/Diabetic-Foot-Care.jpg",
+    facts: [],
+    sidebar: {
+      title: "Due for a diabetic foot exam?",
+      text: "Our podiatry team can check your feet and help you build a foot care routine you can follow at home.",
+    },
+    sections: [
+      {
+        id: "why-it-matters",
+        title: "Why foot care matters when you have diabetes",
+        paragraphs: [
+          "Diabetes can damage nerves and reduce blood flow to the feet. Reduced sensation can make a cut or blister harder to notice, while poor circulation can slow healing. Daily checks and regular foot exams help catch small problems before they become harder to treat.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "foot-exam",
+        title: "What happens during a diabetic foot exam?",
+        paragraphs: [
+          "Your podiatrist will ask about past wounds, changes in how your feet feel, and any trouble with shoes or walking. The exam may include checking your foot pulses and sensation, looking for cuts or pressure spots, and inspecting your toenails and the skin between your toes. Bring your everyday shoes if they rub, feel tight, or leave marks.",
+          "Ask your diabetes care team about a comprehensive foot exam at least once a year. You may need more frequent checks if you have reduced sensation, poor circulation, or a history of a foot ulcer.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/hcp/clinical-guidance/diabetes-podiatrist-health.html" },
+        ],
+      },
+      {
+        id: "daily-foot-care",
+        title: "Daily foot care at home",
+        subsectionGrid: true,
+        subsections: [
+          {
+            title: "Check your feet every day",
+            text: "Look at the soles, heels, and between the toes. Use a mirror or ask someone to help if you can’t see the bottoms of your feet.",
+          },
+          {
+            title: "Wear shoes that fit well",
+            text: "Avoid walking barefoot, even indoors, and check inside your shoes for anything that could rub or injure your feet.",
+          },
+          {
+            title: "Wash and dry your feet carefully",
+            text: "Use warm water and dry between your toes. Apply moisturizer to dry skin while keeping the areas between your toes dry.",
+          },
+          {
+            title: "Get help with nails and calluses",
+            text: "If you can’t see or reach your toenails safely, ask your podiatrist for help. Avoid cutting corns or calluses yourself.",
+          },
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "when-to-call",
+        title: "When to call about a foot problem",
+        paragraphs: [
+          "Contact a healthcare provider promptly if you notice a new cut, blister, or sore, even if it doesn’t hurt. Call right away if your foot becomes red, warm, or painful, if a wound starts draining, or if you notice blood under a callus. These changes need prompt assessment.",
+          "Related services: [Neuropathy](/services/neuropathy) · [Wound Care](/services/wound-care) · [Vein & Vascular Care](/services/vein-vascular-care)",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/treatment/your-diabetes-care-schedule.html" },
+        ],
+      },
+      {
+        id: "schedule-exam",
+        title: "Schedule a diabetic foot exam in St. Augustine",
+        paragraphs: [
+          "Whether you’re due for a routine foot exam or have noticed a change in your feet, contact All About Your Health at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "hammertoe",
+    name: "Hammertoe",
+    heading: "Hammertoe Treatment in St. Augustine, FL",
+    intro:
+      "Does one of your toes bend at the middle joint and rub against the top of your shoe? A hammertoe can make it hard to find comfortable footwear or get through a long day on your feet. At All About Your Health, our podiatry team can check how the toe moves, identify where pressure is building, and discuss treatment options that fit your daily activities.",
+    specialty: "Podiatry",
+    tagline: "Care for bent, stiff, or painful toes",
+    summary: "Podiatry care for bent toes that rub against shoes, cause painful corns, or make walking uncomfortable.",
+    seo: {
+      title: "Hammertoe Treatment in St. Augustine, FL",
+      description:
+        "Get care for bent, stiff, or painful toes at All About Your Health. Explore hammertoe treatment options in St. Augustine, FL.",
+    },
+    heroImage: "/servicesimg/Hammer-Toe.jpg",
+    facts: [],
+    sidebar: {
+      title: "Bent toe rubbing in your shoes?",
+      text: "Our podiatry team can check how the toe moves and discuss treatment options that fit your daily activities.",
+    },
+    sections: [
+      {
+        id: "what-is-hammertoe",
+        title: "What is hammertoe?",
+        paragraphs: [
+          "A hammertoe bends at the middle joint, most often in the second, third, or fourth toe. The toe may still straighten in the early stages but can become stiff over time. As the joint sticks up, it can rub against the top of your shoe and develop a painful corn.",
+        ],
+        sources: [{ label: "OrthoInfo", href: "https://www.orthoinfo.org/bodypart/foot-ankle/hammer-toe/" }],
+      },
+      {
+        id: "signs",
+        title: "Signs it’s time to get your toe checked",
+        bullets: [
+          "A toe stays bent or has become harder to straighten.",
+          "The raised joint rubs against your shoe.",
+          "A painful corn keeps coming back on top of the toe.",
+          "Toe pain makes walking or wearing your usual shoes uncomfortable.",
+        ],
+        afterBullets: [
+          "If you have diabetes or poor circulation and notice a new blister, cut, or sore where the toe rubs, contact a healthcare provider promptly, even if it doesn’t hurt.",
+        ],
+        sources: [
+          { label: "CDC", href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html" },
+        ],
+      },
+      {
+        id: "hammertoe-evaluation",
+        title: "What to expect at your hammertoe evaluation",
+        paragraphs: [
+          "Your podiatrist will examine the toe, check whether it still straightens, and look for corns or irritated skin. X-rays may help assess the bones and joints when needed. Bring the shoes that give you the most trouble so your provider can see where the toe is rubbing.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/hammertoe-and-mallet-toe/diagnosis-treatment/drc-20350845",
+          },
+        ],
+      },
+      {
+        id: "treatment",
+        title: "How is hammertoe treated?",
+        subsectionGrid: true,
+        subsections: [
+          {
+            title: "Nonsurgical care",
+            text: "Shoes with more room above and around the toes can reduce rubbing. Depending on how flexible the toe is and where it hurts, your provider may recommend padding, shoe inserts, or toe exercises to relieve pressure and improve comfort.",
+          },
+          {
+            title: "When surgery may be considered",
+            text: "If the toe is stiff or pain continues to limit walking and footwear despite nonsurgical care, your provider may discuss whether surgery is appropriate. The approach depends on the toe’s flexibility and alignment.",
+          },
+        ],
+        afterBullets: [
+          "Related services: [Bunions](/services/bunions) · [Orthotics](/services/orthotics) · [Diabetic Foot Care](/services/diabetic-foot-care)",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/diseases-conditions/hammertoe-and-mallet-toe/diagnosis-treatment/drc-20350845",
+          },
+        ],
+      },
+      {
+        id: "schedule-evaluation",
+        title: "Schedule a hammertoe evaluation in St. Augustine",
+        paragraphs: [
+          "If a bent toe keeps rubbing or makes walking uncomfortable, request a podiatry visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
     providerSlug: "rosana-rodriguez",
   },
   {
@@ -585,10 +1727,95 @@ export const services: Service[] = [
     ],
     providerSlug: "rosana-rodriguez",
   },
+
+  // Specialty overview pages (linked from the footer). Placeholders until content is ready.
+  {
+    slug: "podiatry",
+    name: "Podiatry",
+    specialty: "Podiatry",
+    tagline: "Foot and ankle care in St. Augustine",
+    summary: "Detailed information about our podiatry services is coming soon.",
+    seo: {
+      title: "Podiatry in St. Augustine",
+      description:
+        "Podiatry and foot and ankle care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+    },
+    facts: [],
+    sidebar: {
+      title: "Foot or ankle pain?",
+      text: "Our team can evaluate your symptoms and build a treatment plan around you.",
+    },
+    sections: [],
+    comingSoon: true,
+    providerSlug: "rosana-rodriguez",
+  },
+  {
+    slug: "hyperbaric",
+    name: "Hyperbaric Medicine",
+    specialty: "Hyperbaric Medicine",
+    tagline: "Hyperbaric oxygen therapy in St. Augustine",
+    summary: "Detailed information about our hyperbaric medicine services is coming soon.",
+    seo: {
+      title: "Hyperbaric Medicine in St. Augustine",
+      description:
+        "Hyperbaric oxygen therapy in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+    },
+    facts: [],
+    sidebar: {
+      title: "Questions about hyperbaric therapy?",
+      text: "Our team can evaluate your needs and build a treatment plan around you.",
+    },
+    sections: [],
+    comingSoon: true,
+    providerSlug: "yesenia-justiniano",
+  },
+  {
+    slug: "regenerative-medicine",
+    name: "Regenerative Medicine",
+    specialty: "Regenerative Medicine",
+    tagline: "Regenerative medicine in St. Augustine",
+    summary: "Detailed information about our regenerative medicine services is coming soon.",
+    seo: {
+      title: "Regenerative Medicine in St. Augustine",
+      description:
+        "Regenerative medicine in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+    },
+    facts: [],
+    sidebar: {
+      title: "Interested in regenerative medicine?",
+      text: "Our team can evaluate your goals and build a treatment plan around you.",
+    },
+    sections: [],
+    comingSoon: true,
+    providerSlug: "frank-michael-alea",
+  },
+  {
+    slug: "infectious-disease",
+    name: "Infectious Disease",
+    specialty: "Infectious Disease",
+    tagline: "Infectious disease care in St. Augustine",
+    summary: "Detailed information about our infectious disease services is coming soon.",
+    seo: {
+      title: "Infectious Disease Care in St. Augustine",
+      description:
+        "Infectious disease care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+    },
+    facts: [],
+    sidebar: {
+      title: "Concerned about an infection?",
+      text: "Our team can evaluate your symptoms and build a treatment plan around you.",
+    },
+    sections: [],
+    comingSoon: true,
+    providerSlug: "francisco-de-jesus",
+  },
 ];
 
 // Link for a treatment name if it has its own page, otherwise undefined
 export function serviceHref(name: string) {
-  const s = services.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  const n = name.toLowerCase();
+  const s = services.find(
+    (x) => x.name.toLowerCase() === n || x.aliases?.some((a) => a.toLowerCase() === n),
+  );
   return s ? `/services/${s.slug}` : undefined;
 }

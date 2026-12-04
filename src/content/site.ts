@@ -19,7 +19,7 @@ export const site = {
     { label: "Contact", href: "/contact" },
   ],
   contact: {
-    schedule: [{ days: "Mon – Fri", time: "8:30am – 5:00pm" }],
+    schedule: [{ days: "Mon – Fri", time: "8:00am – 5:00pm" }],
     address: "2005 Highway US 1",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=2005+Highway+US+1",
     phone: "904-823-3301",

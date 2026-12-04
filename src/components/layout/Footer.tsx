@@ -117,7 +117,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3">
             {specialties.items.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className={linkClass}>
+                <Link href={`/services/${s.slug}`} className={linkClass}>
                   {s.name}
                 </Link>
               </li>

@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronRight, Phone } from "lucide-react";
+import Button from "@/components/ui/Button";
 import { specialties } from "@/content/home";
 import type { Service } from "@/content/services";
+import { site } from "@/content/site";
 
 // Banner header. Uses service.heroImage when set, otherwise a navy gradient.
 export default function ServiceHero({ service: s }: { service: Service }) {
-  const specialty = specialties.items.find((x) => x.name === s.specialty);
+  // Hidden on a specialty's own overview page (e.g. /services/podiatry) to avoid "Podiatry › Podiatry"
+  const specialty = specialties.items.find((x) => x.name === s.specialty && x.name !== s.name);
 
   return (
     <section className="relative isolate overflow-hidden bg-[radial-gradient(120%_120%_at_85%_0%,#0e5a8a_0%,var(--color-navy)_45%,var(--color-navy-deep)_100%)]">
@@ -54,14 +57,41 @@ export default function ServiceHero({ service: s }: { service: Service }) {
         </nav>
 
         <h1 className="mt-8 text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em] text-white sm:text-5xl lg:text-[60px]">
-          {s.name}
+          {s.heading ?? s.name}
         </h1>
         <p className="mt-3 font-heading text-lg font-semibold text-teal-bright lg:text-xl">
-          {s.specialty} <span className="text-white/40">·</span>{" "}
+          {specialty && (
+            <>
+              {s.specialty} <span className="text-white/40">·</span>{" "}
+            </>
+          )}
           <span className="text-white/85">{s.tagline}</span>
         </p>
 
-        <ul className="mt-8 flex flex-wrap gap-3">
+        {s.intro && (
+          <>
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-[1.75] text-white/85 md:text-[17px]">
+              {[s.intro].flat().map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={site.cta.href}>
+                <CalendarDays aria-hidden className="size-[18px]" strokeWidth={1.75} />
+                {site.cta.label}
+              </Button>
+              <a
+                href={site.contact.phoneHref}
+                className="inline-flex h-12 items-center justify-center gap-3 rounded-[10px] border-[1.5px] border-white/70 px-6 text-sm font-semibold text-white transition-colors hover:border-teal-bright hover:bg-teal-bright"
+              >
+                <Phone aria-hidden className="size-[18px]" strokeWidth={1.75} />
+                Call {site.contact.phone}
+              </a>
+            </div>
+          </>
+        )}
+
+        <ul className="mt-8 flex flex-wrap gap-3 empty:hidden">
           {s.facts.map((f) => (
             <li
               key={f.label}
