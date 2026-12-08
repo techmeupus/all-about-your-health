@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, HeartHandshake, HeartPulse, Mail, MapPin, Microscope, Phone, Users } from "lucide-react";
+import { ArrowRight, Clock, Download,HeartHandshake, HeartPulse, Mail, MapPin, Microscope, Phone, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { specialties } from "@/content/home";
 import { site } from "@/content/site";
@@ -169,6 +169,14 @@ export default function Footer() {
           >
             {site.cta.label}
           </Link>
+          <a
+            href="/AAYH%20brochure.pdf"
+            download="AAYH brochure.pdf"
+            className="mt-3 flex h-11 w-fit items-center gap-2 rounded-[10px] bg-teal-bright px-5 text-sm font-semibold text-navy-deep transition-colors hover:bg-white"
+          >
+            <Download aria-hidden className="size-4" />
+            Download Brochure
+          </a>
         </div>
       </div>
 
