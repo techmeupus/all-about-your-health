@@ -31,6 +31,8 @@ export const metadata: Metadata = {
     apple: "/favicon_io/apple-touch-icon.png",
   },
   manifest: "/favicon_io/site.webmanifest",
+  // Google Search Console ownership proof. Keep it: removing it un-verifies the site.
+  verification: { google: "R2froqHJYBhsyEsnv-EAvEFAahCm4B5GiIaTEWIAgSo" },
 };
 
 const GTM_ID = "GTM-PJPDX4HT";
