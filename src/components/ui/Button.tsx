@@ -7,6 +7,7 @@ type ButtonProps = {
   size?: "md" | "lg";
   variant?: "solid" | "navy" | "outline";
   className?: string;
+  download?: boolean;
 };
 
 const sizes = {
@@ -28,10 +29,12 @@ export default function Button({
   size = "md",
   variant = "solid",
   className = "",
+  download,
 }: ButtonProps) {
   return (
     <Link
       href={href}
+      download={download}
       className={`group inline-flex items-center justify-center gap-3 rounded-[10px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${variants[variant]} ${sizes[size]} ${className}`}
     >
       {children}

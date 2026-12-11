@@ -61,10 +61,13 @@ export const providers: Provider[] = [
   {
     slug: "john-borzok",
     name: "John Borzok",
-    suffix: "DPM",
+    suffix: "DPM, FACFAS",
     specialties: ["Podiatry"],
     photo: { src: "/Doctors/john-borzok.jpg", objectPosition: "100% 30%" },
-    credentials: ["Doctor of Podiatric Medicine"],
+    credentials: [
+      "Doctor of Podiatric Medicine",
+      "Fellow, American College of Foot and Ankle Surgeons",
+    ],
     affiliations: [
       "American Podiatric Medical Association",
       "Florida Podiatric Medical Association",
@@ -97,7 +100,7 @@ export const providers: Provider[] = [
   {
     slug: "frank-michael-alea",
     name: "Frank Michael Alea",
-    suffix: "Internal Medicine",
+    suffix: "MD, Internal Medicine",
     specialties: ["Regenerative Medicine"],
     photo: { src: "/Doctors/frank-alea.jpg", objectPosition: "50% 18%" },
     credentials: ["Internal Medicine doctor focusing on Regenerative Medicine"],

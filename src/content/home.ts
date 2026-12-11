@@ -7,6 +7,7 @@ export const hero = {
   description:
     "From podiatry to wound care, hyperbaric medicine, regenerative medicine and infectious disease — we provide comprehensive, multispecialty care for your whole health.",
   cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
+  brochure: { label: "Download Brochure", href: "/AAYH%20brochure.pdf" },
   image: {
     src: "/hero.webp",
     alt: "Our team of physicians and care providers in the clinic lobby",

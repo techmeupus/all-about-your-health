@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Clock, Footprints, Quote } from "lucide-react";
+import { ArrowRight, CalendarCheck, Clock, Download, Footprints, Quote } from "lucide-react";
 import Button from "@/components/ui/Button";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { about } from "@/content/home";
+import { about, hero } from "@/content/home";
 import { providers } from "@/content/providers";
 import { site } from "@/content/site";
 
@@ -151,13 +151,22 @@ export default function About() {
             })}
           </ul>
 
-          <div className="mt-9">
-            <Button href={about.cta.href} size="lg">
+          <div className="mt-9 grid grid-cols-2 gap-3">
+            <Button href={about.cta.href} size="lg" className="w-full gap-2! px-3! text-sm!">
               {about.cta.label}
               <ArrowRight
                 aria-hidden
                 className="size-[18px] transition-transform duration-200 group-hover:translate-x-1"
               />
+            </Button>
+            <Button
+              href={hero.brochure.href}
+              size="lg"
+              download
+              className="w-full gap-2! px-3! text-sm!"
+            >
+              <Download aria-hidden className="size-5" strokeWidth={1.75} />
+              {hero.brochure.label}
             </Button>
           </div>
         </div>
