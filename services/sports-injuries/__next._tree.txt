@@ -1,0 +1,7 @@
+:HL["/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/d6e3de95c9ea4d44.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"sports-injuries","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"services","h":131136,"c":"$Q2"}]]
+0:{"b":"m2lwyExXpOKczLtjxH9kk","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
