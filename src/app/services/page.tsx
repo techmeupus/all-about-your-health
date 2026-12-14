@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 // Photos live in /public/servicesimg
 const list = [
+  { name: "Podiatry", file: "Heel-Pain.jpg" }, // placeholder photo; swap in a dedicated podiatry image
   { name: "Achilles Tendonitis", file: "achilles-tendonitis800-800x426-1.jpeg" },
   { name: "Plantar Fasciitis", file: "Plantar-fasciitis-2.jpeg" },
   { name: "Mortons Neuroma", file: "Mortons-Neuroma-stock.jpeg" },
@@ -31,9 +32,25 @@ const list = [
   { name: "Diabetic Foot Care", file: "Diabetic-Foot-Care.jpg" },
   { name: "Hammertoe", file: "Hammer-Toe.jpg" },
   { name: "Sports Injuries", file: "/sports/sports.webp" }, // a leading "/" means a full path
+  {
+    name: "Hyperbaric Medicine",
+    file: "Bright modern hyperbaric oxygen chamber.webp",
+    alt: "Clear single-person hyperbaric oxygen chamber with a padded bed in a treatment room",
+  },
+  {
+    name: "Regenerative Medicine",
+    file: "Modern medical consultation in soft daylight.webp",
+    alt: "Clinician in navy scrubs speaking with a patient in a consultation room",
+  },
+  {
+    name: "Infectious Disease",
+    file: "Doctor and patient review lab results.webp",
+    alt: "Doctor and patient reviewing lab results together",
+  },
 ].map((s) => ({
   name: s.name,
-  image: encodeURI(s.file.startsWith("/") ? s.file : `/servicesimg/${s.file}`),
+  alt: ("alt" in s && s.alt) || "",
+  image: "file" in s ? encodeURI(s.file.startsWith("/") ? s.file : `/servicesimg/${s.file}`) : undefined,
 }));
 
 export default function ServicesPage() {
@@ -71,7 +88,7 @@ export default function ServicesPage() {
                   {s.image ? (
                     <Image
                       src={s.image}
-                      alt=""
+                      alt={s.alt}
                       fill
                       sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"

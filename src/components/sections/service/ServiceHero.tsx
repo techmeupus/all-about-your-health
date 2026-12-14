@@ -15,7 +15,7 @@ export default function ServiceHero({ service: s }: { service: Service }) {
     <section className="relative isolate overflow-hidden bg-[radial-gradient(120%_120%_at_85%_0%,#0e5a8a_0%,var(--color-navy)_45%,var(--color-navy-deep)_100%)]">
       {s.heroImage ? (
         <>
-          <Image src={s.heroImage} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+          <Image src={s.heroImage} alt={s.heroImageAlt ?? ""} fill priority sizes="100vw" className="-z-20 object-cover" />
           <div
             aria-hidden
             className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(6_44_82/0.92)_0%,rgb(6_44_82/0.7)_45%,rgb(6_44_82/0.15)_100%)]"

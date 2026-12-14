@@ -31,6 +31,7 @@ export type Service = {
   summary: string;
   seo: { title: string; description: string };
   heroImage?: string; // optional banner photo, e.g. "/services/plantar-fasciitis.jpg"
+  heroImageAlt?: string; // alt text for heroImage; leave out for a decorative image
   facts: { label: string; value: string }[];
   sidebar: { title: string; text: string }; // appointment card next to the article
   sections: ServiceSection[]; // "Overview" tab
@@ -1734,79 +1735,321 @@ export const services: Service[] = [
     name: "Podiatry",
     specialty: "Podiatry",
     tagline: "Foot and ankle care in St. Augustine",
-    summary: "Detailed information about our podiatry services is coming soon.",
+    intro:
+      "Heel pain can make your first steps of the day difficult. A painful toenail can make even your usual shoes uncomfortable. At All About Your Health in St. Augustine, our podiatry team evaluates foot and ankle concerns and explains your options based on what’s causing the problem and how it affects your day.",
+    summary:
+      "Foot and ankle evaluation for heel pain, bunions, toenail problems, neuropathy, diabetic foot care and more.",
     seo: {
-      title: "Podiatry in St. Augustine",
+      title: "Podiatry in St. Augustine, FL",
       description:
-        "Podiatry and foot and ankle care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Heel pain, painful toenails, bunions, neuropathy or a diabetic foot check? Request a podiatry visit at All About Your Health in St. Augustine, FL.",
     },
     facts: [],
     sidebar: {
       title: "Foot or ankle pain?",
       text: "Our team can evaluate your symptoms and build a treatment plan around you.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "find-care",
+        title: "Find care for your foot or ankle concern",
+        subsectionGrid: true,
+        subsections: [
+          {
+            title: "Pain under the heel, especially with your first steps",
+            text: "Related services: [Heel Pain](/services/heel-pain) · [Plantar Fasciitis](/services/plantar-fasciitis)",
+          },
+          {
+            title: "Pain or stiffness at the back of the heel",
+            text: "Related service: [Achilles Tendonitis](/services/achilles-tendonitis)",
+          },
+          {
+            title: "A painful bump at the big toe joint or a bent toe that rubs in shoes",
+            text: "Related services: [Bunions](/services/bunions) · [Hammertoe](/services/hammertoe)",
+          },
+          {
+            title: "A painful nail edge or a thick, discolored toenail",
+            text: "Related services: [Ingrown Toenail](/services/ingrown-toenail) · [Toenail Fungus](/services/toenail-fungus)",
+          },
+          {
+            title: "Numbness, burning, or tingling in the feet, or a routine diabetes foot check",
+            text: "Related services: [Neuropathy](/services/neuropathy) · [Diabetic Foot Care](/services/diabetic-foot-care)",
+          },
+          {
+            title: "Recurring foot or ankle swelling or circulation concerns",
+            text: "Related services: [Vein & Vascular Care](/services/vein-vascular-care) · [Lymphedema](/services/lymphedema)",
+          },
+          {
+            title: "Foot pain or walking concerns in a child or teen",
+            text: "Related service: [Pediatric Podiatry](/services/pediatric-podiatry)",
+          },
+          {
+            title: "Questions about shoe inserts or rehabilitation",
+            text: "Related services: [Orthotics](/services/orthotics) · [Physical Therapy](/services/physical-therapy)",
+          },
+        ],
+        afterBullets: [
+          "You can book a general podiatry evaluation if you’re unsure which service to choose.",
+        ],
+      },
+      {
+        id: "what-to-expect",
+        title: "What to expect at your podiatry visit",
+        paragraphs: [
+          "Your podiatrist will ask where the problem started, when you notice it most, and what you’ve already tried. Depending on your concern, the exam may include checking joint movement, watching how you walk, or looking at your skin, toenails, and footwear. If the problem shows up in a particular pair of shoes, bring them along with any inserts you use.",
+          "Your next step may involve footwear changes, padding or inserts, exercises, further testing, or a discussion about surgery. Your provider will explain which options fit your symptoms and goals.",
+        ],
+      },
+      {
+        id: "urgent-care",
+        title: "When to seek prompt care",
+        alert: [
+          "Seek immediate medical care if you have severe pain or swelling after an injury, or if you can’t walk or put weight on your foot.",
+          "If you have diabetes, contact your healthcare provider promptly about a new cut, blister, or sore, even if you don’t feel pain.",
+        ],
+        sources: [
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/symptom-checker/foot-pain-or-ankle-pain-in-adults-adult/related-factors/itt-20009075",
+          },
+          {
+            label: "CDC",
+            href: "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html",
+          },
+        ],
+      },
+      {
+        id: "schedule-visit",
+        title: "Schedule a podiatry visit in St. Augustine",
+        paragraphs: [
+          "Whether you’re dealing with pain that keeps coming back or you’re due for a diabetic foot exam, contact All About Your Health at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
     providerSlug: "rosana-rodriguez",
   },
   {
     slug: "hyperbaric",
     name: "Hyperbaric Medicine",
     specialty: "Hyperbaric Medicine",
-    tagline: "Hyperbaric oxygen therapy in St. Augustine",
-    summary: "Detailed information about our hyperbaric medicine services is coming soon.",
+    heading: "Hyperbaric Medicine in St. Augustine, FL",
+    intro:
+      "When a wound hasn’t improved despite ongoing care, your provider may recommend an evaluation for hyperbaric oxygen therapy (HBOT). At All About Your Health, our team reviews your condition and treatment history to help determine whether HBOT belongs in your care plan.",
+    tagline: "Hyperbaric oxygen therapy for select wounds and tissue injuries",
+    summary: "Hyperbaric medicine evaluations for select hard-to-heal wounds and tissue injuries.",
     seo: {
-      title: "Hyperbaric Medicine in St. Augustine",
+      title: "Hyperbaric Oxygen Therapy in St. Augustine, FL",
       description:
-        "Hyperbaric oxygen therapy in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Learn when hyperbaric oxygen therapy may be considered for select diabetic foot ulcers and radiation-related tissue injuries in St. Augustine, FL.",
     },
+    heroImage: "/servicesimg/Bright%20modern%20hyperbaric%20oxygen%20chamber.webp",
+    heroImageAlt:
+      "Clear single-person hyperbaric oxygen chamber with a padded bed in a treatment room",
     facts: [],
     sidebar: {
       title: "Questions about hyperbaric therapy?",
-      text: "Our team can evaluate your needs and build a treatment plan around you.",
+      text: "Our team can review your condition and treatment history to help determine whether HBOT fits your care plan.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "what-is-hbot",
+        title: "What is hyperbaric oxygen therapy?",
+        paragraphs: [
+          "During HBOT, you breathe pure oxygen in a chamber where the pressure is higher than normal. The increased pressure allows your blood to carry more oxygen to your tissues. For certain conditions, HBOT is used alongside other treatments to support healing.",
+        ],
+        sources: [
+          {
+            label: "Johns Hopkins Medicine",
+            href: "https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/hyperbaric-oxygen-therapy-for-wound-healing",
+          },
+        ],
+      },
+      {
+        id: "when-considered",
+        title: "When might HBOT be considered?",
+        subsections: [
+          {
+            title: "Certain diabetic foot ulcers",
+            text: "HBOT may be considered for some advanced ulcers that haven’t improved with standard wound care. The decision depends on how severe the wound is and how it has responded to treatment.",
+            source: { label: "UHMS", href: "https://www.uhms.org/" },
+          },
+          {
+            title: "Tissue damage after radiation treatment",
+            text: "A hyperbaric evaluation may help determine whether HBOT is appropriate when prior radiation has damaged tissue and affected healing.",
+            source: {
+              label: "Johns Hopkins Medicine",
+              href: "https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/hyperbaric-oxygen-therapy-for-wound-healing",
+            },
+          },
+          {
+            title: "Certain skin grafts or flaps at risk of failing",
+            text: "In select cases, the surgical care team may consider HBOT as part of the treatment plan.",
+            source: {
+              label: "Johns Hopkins Medicine",
+              href: "https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/hyperbaric-oxygen-therapy-for-wound-healing",
+            },
+          },
+        ],
+      },
+      {
+        id: "evaluation",
+        title: "What to expect at your evaluation",
+        paragraphs: [
+          "Your provider will review why you were referred, which treatments you’ve already tried, and any medical conditions or medications that could affect treatment. If HBOT is appropriate, the team will explain how it fits with your current care, how often you may need to come in, and how they’ll monitor your progress. Bring your medication list and any relevant wound care records or referral paperwork.",
+        ],
+      },
+      {
+        id: "treatment-session",
+        title: "What does a treatment session feel like?",
+        paragraphs: [
+          "As the chamber pressure gradually increases, your ears may feel full or pop, much like they do on an airplane. Your care team can show you how to equalize the pressure and explain what to report during a session. Possible side effects include ear or sinus discomfort and temporary vision changes. Your provider will review the risks that apply to you before treatment.",
+          "Related services: [Wound Care](/services/wound-care) · [Diabetic Foot Care](/services/diabetic-foot-care)",
+        ],
+        sources: [
+          {
+            label: "Johns Hopkins Medicine",
+            href: "https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/hyperbaric-oxygen-therapy-for-wound-healing",
+          },
+          {
+            label: "Mayo Clinic",
+            href: "https://www.mayoclinic.org/tests-procedures/hyperbaric-oxygen-therapy/about/pac-20394380",
+          },
+        ],
+      },
+      {
+        id: "request-evaluation",
+        title: "Request a hyperbaric medicine evaluation",
+        paragraphs: [
+          "If your provider referred you for HBOT or you have questions about whether it fits your wound care plan, contact All About Your Health at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
     providerSlug: "yesenia-justiniano",
   },
   {
     slug: "regenerative-medicine",
     name: "Regenerative Medicine",
     specialty: "Regenerative Medicine",
-    tagline: "Regenerative medicine in St. Augustine",
-    summary: "Detailed information about our regenerative medicine services is coming soon.",
+    heading: "Regenerative Medicine in St. Augustine, FL",
+    intro:
+      "If you’re noticing gradual hair thinning or changes in your skin, it can be hard to tell which treatments are worth considering. At All About Your Health, a consultation starts with what you’ve noticed, what you want to improve, and what you’ve already tried. Your provider can review your health history and explain the options that may fit your goals.",
+    heroImage: "/servicesimg/Modern%20medical%20consultation%20in%20soft%20daylight.webp",
+    heroImageAlt: "Clinician in navy scrubs speaking with a patient in a consultation room",
+    tagline: "Consultations for hair restoration and skin rejuvenation",
+    summary:
+      "Consultations for hair thinning and skin rejuvenation, with guidance on treatment options, expected results, and downtime.",
     seo: {
-      title: "Regenerative Medicine in St. Augustine",
+      title: "Regenerative Medicine in St. Augustine, FL",
       description:
-        "Regenerative medicine in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Discuss hair thinning and skin rejuvenation at All About Your Health in St. Augustine, FL. Request a consultation to explore your options.",
     },
     facts: [],
     sidebar: {
       title: "Interested in regenerative medicine?",
-      text: "Our team can evaluate your goals and build a treatment plan around you.",
+      text: "Request a consultation to discuss hair thinning or skin rejuvenation and the options that may fit your goals.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "hair-restoration",
+        title: "Hair restoration consultations",
+        paragraphs: [
+          "Have you noticed a widening part, a receding hairline, or less fullness than you used to have? Hair loss has several possible causes, and treatment depends on what’s driving it. Your provider can discuss when the thinning started, review your medical history, and help determine whether further evaluation or a dermatology referral would be appropriate.",
+        ],
+        sources: [
+          {
+            label: "AAD",
+            href: "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+          },
+        ],
+      },
+      {
+        id: "skin-rejuvenation",
+        title: "Skin rejuvenation consultations",
+        paragraphs: [
+          "If changes in skin texture, fine lines, or overall appearance are bothering you, tell your provider which concern matters most to you. A consultation is an opportunity to review your skin history, previous treatments, and how much downtime you can plan for. If a procedure is recommended, ask what improvement is realistic, when you might see it, and what aftercare involves.",
+        ],
+      },
+      {
+        id: "questions-to-ask",
+        title: "What to ask before choosing a treatment",
+        paragraphs: [
+          "Treatments marketed as regenerative medicine differ in their evidence, risks, and intended uses. The FDA advises patients to ask about the specific product being offered and whether it is approved for the proposed use, when approval is required.",
+        ],
+        bullets: [
+          "What treatment or product are you recommending for my concern?",
+          "What evidence supports its use for people with my condition?",
+          "What are the possible side effects, and how much downtime should I expect?",
+          "How many visits might I need, and what will the full course cost?",
+          "What other options should I consider?",
+        ],
+        sources: [
+          {
+            label: "FDA",
+            href: "https://www.fda.gov/vaccines-blood-biologics/consumers-biologics/important-patient-and-consumer-information-about-regenerative-medicine-therapies",
+          },
+        ],
+      },
+      {
+        id: "request-consultation",
+        title: "Request a consultation in St. Augustine",
+        paragraphs: [
+          "If you’d like to discuss hair thinning or skin rejuvenation, request a consultation at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
     providerSlug: "frank-michael-alea",
   },
   {
     slug: "infectious-disease",
     name: "Infectious Disease",
     specialty: "Infectious Disease",
-    tagline: "Infectious disease care in St. Augustine",
-    summary: "Detailed information about our infectious disease services is coming soon.",
+    heading: "Infectious Disease Care in St. Augustine, FL",
+    intro:
+      "Specialist evaluations for persistent, recurring, and complex infections, with follow-up after hospital treatment.",
+    tagline: "Evaluation for persistent and recurring infections",
+    summary:
+      "Specialist evaluations for persistent, recurring, and complex infections, with follow-up after hospital treatment.",
     seo: {
-      title: "Infectious Disease Care in St. Augustine",
+      title: "Infectious Disease Care in St. Augustine, FL",
       description:
-        "Infectious disease care in St. Augustine. This page is coming soon. Call our office to schedule an evaluation.",
+        "Request an infectious disease consultation in St. Augustine, FL, for persistent or recurring infections, hospital follow-up, or HIV care.",
     },
+    heroImage: "/servicesimg/Doctor%20and%20patient%20review%20lab%20results.webp",
+    heroImageAlt: "Doctor and patient reviewing lab results together",
     facts: [],
     sidebar: {
       title: "Concerned about an infection?",
       text: "Our team can evaluate your symptoms and build a treatment plan around you.",
     },
-    sections: [],
-    comingSoon: true,
+    sections: [
+      {
+        id: "what-to-expect",
+        title: "What to expect at your infectious disease visit",
+        paragraphs: [
+          "Your specialist will ask when the infection started, what treatments you’ve taken, and whether your symptoms changed during or after treatment. They may review lab results, cultures, imaging reports, and hospital records to decide whether additional testing or a change in treatment is appropriate.",
+          "Bring your medication list, any recent culture or lab results, and your discharge paperwork if you were hospitalized. If you know the names of the antibiotics you’ve taken and when you took them, bring that information too.",
+        ],
+      },
+      {
+        id: "emergency-care",
+        title: "When to seek emergency care",
+        alert: [
+          "Call 911 if someone with a suspected or known infection develops new confusion, has trouble breathing, or is difficult to wake. These symptoms can occur with sepsis, a life-threatening emergency that needs immediate medical attention.",
+        ],
+        sources: [{ label: "CDC", href: "https://www.cdc.gov/sepsis/about/" }],
+      },
+      {
+        id: "schedule-consultation",
+        title: "Schedule an infectious disease consultation",
+        paragraphs: [
+          "If you’ve been referred for an infection that hasn’t cleared, keeps returning, or needs follow-up after hospitalization, request a visit at All About Your Health, located at 2005 Highway US 1, St. Augustine, FL.",
+        ],
+        cta: true,
+      },
+    ],
     providerSlug: "francisco-de-jesus",
   },
 ];
