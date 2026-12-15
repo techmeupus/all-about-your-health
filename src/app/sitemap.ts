@@ -17,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     ...services.filter((s) => !s.comingSoon).map((s) => `/services/${s.slug}`),
     ...providers.map((p) => `/providers/${p.slug}`),
+    "/privacy-policy",
+    "/terms-and-conditions",
+    "/cookie-policy",
   ];
 
   // Trailing slashes match next.config.ts, so no listed URL redirects.

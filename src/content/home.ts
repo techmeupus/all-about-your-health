@@ -35,7 +35,7 @@ export const about = {
     // Avatars come from content/providers.ts (everyone except the founder)
   },
   quote:
-    "My team and I utilize the most current and effective technologies in diagnosing and treating the conditions of the Legs, Ankles, and Feet. We are here to help you with Wound Care, Veins, and all ailments of the lower extremities. We hope to continue to earn the trust of the community as one of the top rated podiatrists in our area.",
+    "My team and I utilize the most current and effective technologies in diagnosing and treating the conditions of the Legs, Ankles, and Feet. We are here to help you with Wound Care, Veins, and all ailments of the lower extremities. We hope to continue to earn the trust of our community.",
   author: { name: "Dr. Rosana Rodriguez", role: "Founder" },
   cta: { label: "Book an Appointment", href: APPOINTMENT_HREF },
 };

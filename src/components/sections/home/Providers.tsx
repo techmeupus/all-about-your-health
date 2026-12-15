@@ -84,6 +84,9 @@ export default function Providers() {
                         </li>
                       ))}
                     </ul>
+                    {p.credentialNotice && lines.slice(0, 3).some((c) => /board certified/i.test(c)) && (
+                      <p className="mt-2 text-[13px] leading-snug text-muted">{p.credentialNotice}</p>
+                    )}
 
                     <Link
                       href={`/providers/${p.slug}`}

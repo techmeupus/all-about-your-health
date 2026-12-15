@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useId, useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
+import { FORM_CONSENT_VERSION, legal } from "@/content/legal";
 import { site } from "@/content/site";
 
 const field =
@@ -13,13 +15,28 @@ type Status = "idle" | "sending" | "saved" | "emailed" | "error";
 // Script web app that adds them to a Google Sheet (see google-apps-script/Code.gs).
 // Until site.formEndpoint is set, submitting opens the visitor's email app instead.
 // `plain` drops the card styling, for use inside the popup.
+//
+// Consent: the request can only be sent after the visitor ticks the (unticked by default)
+// consent box. The browser enforces it with `required`, this handler checks it again, and the
+// Apps Script rejects any submission without it. The consent wording version and the time
+// the box was ticked are sent with the request and saved in the sheet.
 export default function AppointmentForm({ plain = false }: { plain?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [consentAt, setConsentAt] = useState("");
+  const uid = useId();
+  const noticeId = `${uid}-notice`;
+  const messageHintId = `${uid}-message-hint`;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const d = new FormData(form);
+    if (d.get("consent") !== "yes") {
+      setStatus("error");
+      return;
+    }
+    d.set("consent_version", FORM_CONSENT_VERSION);
+    d.set("consent_at", consentAt || new Date().toISOString());
 
     if (!site.formEndpoint) {
       const body = [
@@ -47,6 +64,7 @@ export default function AppointmentForm({ plain = false }: { plain?: boolean }) 
       const result: { ok?: boolean } = await res.json();
       if (!result.ok) throw new Error("Submission rejected");
       form.reset();
+      setConsentAt("");
       setStatus("saved");
     } catch {
       setStatus("error");
@@ -83,16 +101,54 @@ export default function AppointmentForm({ plain = false }: { plain?: boolean }) 
             </label>
           </div>
         </div>
-        <label className="block">
-          <span className="sr-only">Your message</span>
+        <label className="flex flex-col">
+          <span className="sr-only">Your message (optional)</span>
           <textarea
             name="message"
             rows={5}
-            placeholder="Your Message"
+            maxLength={1000}
+            aria-describedby={messageHintId}
+            placeholder="Preferred days or times, or anything else we should know (optional)"
             className={`${field} h-full min-h-32 resize-y py-3`}
           />
+          <span id={messageHintId} className="mt-1.5 text-xs leading-snug text-muted">
+            Please don&apos;t include detailed medical history, insurance numbers or other sensitive
+            details here. We&apos;ll discuss your care by phone or at your visit.
+          </span>
         </label>
       </div>
+
+      <p id={noticeId} className="mt-5 text-[13px] leading-relaxed text-body">
+        We use what you send only to respond to your appointment request. It is stored in our
+        scheduling records and shared only with service providers that help us run this website
+        and our email. We don&apos;t sell it, and we don&apos;t use it for marketing. Sending this
+        form does not make you a patient. It isn&apos;t monitored after hours, so for an urgent
+        problem call our office at {phoneLink}, and in an emergency call 911.
+      </p>
+
+      <label className="mt-4 flex items-start gap-3 text-sm leading-snug text-navy">
+        <input
+          type="checkbox"
+          name="consent"
+          value="yes"
+          required
+          aria-describedby={noticeId}
+          onChange={(e) => setConsentAt(e.target.checked ? new Date().toISOString() : "")}
+          className="mt-0.5 size-5 shrink-0 accent-teal"
+        />
+        <span>
+          I agree that {legal.tradeName} may contact me by phone or email about this request, and
+          I have read the{" "}
+          <Link href={legal.links.privacy} className="font-semibold text-teal underline underline-offset-2">
+            Privacy Policy
+          </Link>{" "}
+          and{" "}
+          <Link href={legal.links.terms} className="font-semibold text-teal underline underline-offset-2">
+            Terms and Conditions
+          </Link>
+          . <span className="text-muted">(Required)</span>
+        </span>
+      </label>
 
       {/* Spam trap: hidden from people, filled in by bots. */}
       <input name="hp_field" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
@@ -107,7 +163,7 @@ export default function AppointmentForm({ plain = false }: { plain?: boolean }) 
           <Send aria-hidden className="size-4" />
           {status === "sending" ? "Sending…" : "Send appointment request"}
         </button>
-        <p role="status" className="text-center text-sm text-body empty:-mt-3">
+        <p role="status" aria-live="polite" className="text-center text-sm text-body empty:-mt-3">
           {status === "saved" && <>Thank you. Your request has been sent and our office will contact you.</>}
           {status === "emailed" && (
             <>Your email app should open with your request. If it doesn&apos;t, call us at {phoneLink}.</>

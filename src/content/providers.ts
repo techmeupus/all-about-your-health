@@ -10,6 +10,11 @@ export type Provider = {
   specialties: string[];
   photo: { src: string; objectPosition: string };
   credentials: string[];
+  // Florida Rule 64B8-11.001 (physicians): a specialty recognition from a board the Florida
+  // Board of Medicine has not approved may be advertised only with this statement, in the same
+  // size, wherever the credential appears. Shown under the credentials list on the profile and
+  // on the home page card.
+  credentialNotice?: string;
   affiliations?: string[];
   // Profile page only
   bio?: string[]; // one string per paragraph
@@ -40,7 +45,7 @@ export const providers: Provider[] = [
       "American College of Foot and Ankle Surgeons",
     ],
     bio: [
-      "Dr. Rosana Rodriguez is a top rated podiatrist in St. Augustine and the surrounding St. Johns County area, and is board certified by the American Academy of Wound Management and by the American Podiatric Medical Specialties Board in prevention and treatment of diabetic foot wounds.",
+      "Dr. Rosana Rodriguez is a podiatrist serving St. Augustine and the surrounding St. Johns County area, and is board certified by the American Academy of Wound Management and by the American Podiatric Medical Specialties Board in prevention and treatment of diabetic foot wounds.",
       "She earned her undergraduate degree from the University of Puerto Rico, San Juan, and her Doctor of Podiatric Medicine degree from Ohio College of Podiatric Medicine. Dr. Rodriguez completed a rotating podiatric residency at Columbia University General Hospital in Seminole, FL, and a residency in podiatric surgery at Northside Hospital and Heart Institute in St. Petersburg, FL.",
       "She has been providing podiatric services since 1998. Dr. Rodriguez is welcoming new patients at her St. Augustine office, as well as her Palm Coast office.",
     ],
@@ -96,6 +101,8 @@ export const providers: Provider[] = [
       "Board Certified, American College of Certified Wound Specialists",
       "Board Certified, Hyperbaric Medicine, International Board of Undersea Medicine",
     ],
+    credentialNotice:
+      "The specialty recognition identified herein has been received from a private organization not affiliated with or recognized by the Florida Board of Medicine.",
   },
   {
     slug: "frank-michael-alea",

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Download,HeartHandshake, HeartPulse, Mail, MapPin, Microscope, Phone, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
+import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
+import { legal } from "@/content/legal";
 import { specialties } from "@/content/home";
 import { site } from "@/content/site";
 
@@ -181,11 +183,33 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-[13px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+        <div className="container-site space-y-4 py-6 text-[13px] text-white/60">
+          <p className="max-w-4xl leading-relaxed">
+            Information on this website is general and is not medical advice. Requesting an
+            appointment does not create a doctor-patient relationship. In an emergency, call 911.
           </p>
-          <p>{address}</p>
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <p>
+              © {new Date().getFullYear()} {legal.entity}, doing business as {site.name}. All rights
+              reserved. · {site.contact.fullAddress}
+            </p>
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <li>
+                  <Link href={legal.links.privacy} className="hover:text-teal-bright">Privacy Policy</Link>
+                </li>
+                <li>
+                  <Link href={legal.links.terms} className="hover:text-teal-bright">Terms and Conditions</Link>
+                </li>
+                <li>
+                  <Link href={legal.links.cookies} className="hover:text-teal-bright">Cookie Policy</Link>
+                </li>
+                <li>
+                  <CookieSettingsButton className="hover:text-teal-bright" />
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

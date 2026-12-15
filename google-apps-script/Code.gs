@@ -18,16 +18,29 @@
  *
  * The sheet holds patient details: keep its sharing set to "Restricted".
  * The website does not need link sharing to be able to add rows.
+ *
+ * HIPAA: appointment requests sent to a medical practice are protected health information.
+ * Run this script and keep the sheet ONLY in a Google Workspace account whose admin has
+ * accepted Google's HIPAA Business Associate Amendment (Admin console > Account >
+ * Account settings > Legal and compliance). A free @gmail.com account cannot sign one.
+ * After moving it, deploy a new web app there and update formEndpoint in src/content/site.ts.
  */
 const SHEET_ID = "1lNQqVRtnMBlMmjqrmF-PLy0akHjje3JwqkqF6Gy0erc";
 const TAB_NAME = "Appointments"; // created automatically on the first submission
 // Every submission, from every form on the site, is also emailed to all of these.
+// Note: the two Gmail addresses are kept at the practice's request (2026-12-16). Patient
+// requests sent to them are outside any HIPAA business associate agreement.
 const NOTIFY_EMAILS = [
   "frontdesk@aafal.net",
   "abrarsharief12@gmail.com",
   "arunkeezhedath123@gmail.com",
 ];
-const HEADERS = ["Submitted at", "Name", "Email", "Phone", "Message", "Source", "Email status"];
+// New columns go at the end so rows saved before they existed stay lined up.
+const HEADERS = [
+  "Submitted at", "Name", "Email", "Phone", "Message", "Source", "Email status",
+  "Consent given", "Consent wording version", "Consent ticked at (visitor's clock)",
+];
+const STATUS_COL = 7; // "Email status"
 
 // Run this once from the Apps Script editor (select "testEmail" > Run). It asks for the
 // "send email" permission and sends a test message to everyone in NOTIFY_EMAILS.
@@ -48,13 +61,20 @@ function doPost(e) {
     // Hidden field that people never see; only bots fill it in.
     if (p.hp_field) return reply({ ok: true });
 
+    // The form can't be sent without ticking the consent box; refuse anything that skipped it.
+    if (p.consent !== "yes") return reply({ ok: false, error: "Consent is required" });
+
     const row = [
       new Date(),
       clean(p.name, 100),
       clean(p.email, 200),
       clean(p.phone, 40),
-      clean(p.message, 3000),
+      clean(p.message, 1000),
       clean(p.source, 40), // which form: "Contact page" or "Popup"
+      "", // Email status, filled in below
+      "Yes",
+      clean(p.consent_version, 20),
+      clean(p.consent_at, 40),
     ];
     if (!row[1] || !row[2] || !row[3]) return reply({ ok: false, error: "Missing required fields" });
 
@@ -83,7 +103,7 @@ function doPost(e) {
       console.error(mailErr);
       status = "FAILED: " + String(mailErr && mailErr.message || mailErr).slice(0, 200);
     }
-    sheet.getRange(rowNumber, HEADERS.length).setValue(status);
+    sheet.getRange(rowNumber, STATUS_COL).setValue(status);
 
     return reply({ ok: true });
   } catch (err) {

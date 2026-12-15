@@ -33,6 +33,9 @@ export default function ProfileCredentials({ provider: p }: { provider: Provider
               {title}
             </h3>
             <List items={items} />
+            {title === "Credentials" && p.credentialNotice && (
+              <p className="mt-4 text-[15px] leading-snug text-body">{p.credentialNotice}</p>
+            )}
           </div>
         ))}
       </div>
