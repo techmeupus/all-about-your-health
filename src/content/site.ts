@@ -18,15 +18,25 @@ export const site = {
     { label: "Blogs", href: "/blogs" },
     { label: "Contact", href: "/contact" },
   ],
+  // Items in the "Contact" nav dropdown (and downloads in the footer).
+  contactMenu: [
+    { label: "Contact Us", href: "/contact" },
+    { label: "Download Brochure", href: "/AAYH%20brochure.pdf", download: "AAYH brochure.pdf" },
+    {
+      label: "New Patient Paperwork",
+      href: "/New%20Patient%20Paperwork%2012.09.26.pdf",
+      download: "New Patient Paperwork.pdf",
+    },
+  ],
   contact: {
     schedule: [{ days: "Mon – Fri", time: "8:00am – 5:00pm" }],
-    address: "2005 Highway US 1",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=2005+Highway+US+1",
+    address: "2005 US-1, St. Augustine, FL 32086",
+    mapUrl: "https://maps.app.goo.gl/tZqsxkwNdMPJZhyBA?g_st=ic",
     phone: "904-823-3301",
     phoneHref: "tel:+19048233301",
     fax: "(904) 823-3328",
     email: "frontdesk@aafal.net",
-    fullAddress: "2005 Highway US 1, St. Augustine, FL 32086",
+    fullAddress: "2005 US-1, St. Augustine, FL 32086",
   },
   cta: { label: "Request an Appointment", href: APPOINTMENT_HREF },
   // Google Apps Script web app URL (ends in /exec) that saves form submissions to the
@@ -53,7 +63,7 @@ export const site = {
       {
         icon: "pin",
         title: "Convenient Location",
-        text: "Visit us at 2005 Highway US 1.",
+        text: "Visit us at 2005 US-1, St. Augustine.",
       },
     ],
     ctaTitle: ["Your Health.", "Our Priority."],

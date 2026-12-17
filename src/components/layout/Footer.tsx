@@ -179,6 +179,14 @@ export default function Footer() {
             <Download aria-hidden className="size-4" />
             Download Brochure
           </a>
+          <a
+            href="/New%20Patient%20Paperwork%2012.09.26.pdf"
+            download="New Patient Paperwork.pdf"
+            className="mt-3 flex h-11 w-fit items-center gap-2 rounded-[10px] bg-teal-bright px-5 text-sm font-semibold text-navy-deep transition-colors hover:bg-white"
+          >
+            <Download aria-hidden className="size-4" />
+            New Patient Paperwork
+          </a>
         </div>
       </div>
 

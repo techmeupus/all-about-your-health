@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarDays, Menu, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Menu, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { site } from "@/content/site";
 
@@ -48,6 +48,36 @@ export default function Header() {
           <ul className="flex items-center gap-7 xl:gap-10">
             {site.nav.map((item) => {
               const active = isActive(item.href);
+              if (item.href === "/contact") {
+                return (
+                  <li key={item.href} className="group relative">
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      aria-haspopup="true"
+                      className={`relative inline-flex items-center gap-1 py-2 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-teal after:transition-transform after:duration-200 hover:text-teal ${
+                        active ? "text-navy after:scale-x-100" : "text-navy/85 after:scale-x-0 group-hover:after:scale-x-100"
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown aria-hidden className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                    </Link>
+                    <ul className="invisible absolute right-0 top-full z-50 w-60 translate-y-1 rounded-[12px] border border-line bg-white p-2 opacity-0 shadow-[0_12px_32px_-12px_rgb(11_59_112/0.3)] transition duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      {site.contactMenu.map((m) => (
+                        <li key={m.href}>
+                          <a
+                            href={m.href}
+                            {...("download" in m ? { download: m.download } : {})}
+                            className="block rounded-[8px] px-3 py-2.5 text-sm font-medium text-navy hover:bg-blue-light hover:text-teal"
+                          >
+                            {m.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              }
               return (
                 <li key={item.href}>
                   <Link
@@ -106,6 +136,22 @@ export default function Header() {
                     >
                       {item.label}
                     </Link>
+                    {item.href === "/contact" && (
+                      <ul className="pb-3 pl-4">
+                        {site.contactMenu.slice(1).map((m) => (
+                          <li key={m.href}>
+                            <a
+                              href={m.href}
+                              {...("download" in m ? { download: m.download } : {})}
+                              tabIndex={open ? undefined : -1}
+                              className="block py-2.5 text-[15px] text-navy/80"
+                            >
+                              {m.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 );
               })}
