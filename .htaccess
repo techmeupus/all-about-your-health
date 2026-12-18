@@ -1,0 +1,38 @@
+# Apache config for Hostinger (copied into /out by the build)
+
+# Custom "page not found" page
+ErrorDocument 404 /404.html
+
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# 301 redirects from old site URLs (trailing slash optional)
+RedirectMatch 301 ^/our-providers/?$ /providers/
+RedirectMatch 301 ^/rosana-rodriguez-dpm-top-podiatrist-st-augustine/?$ /providers/rosana-rodriguez/
+RedirectMatch 301 ^/wound-care-st-augustine/?$ /services/wound-care/
+RedirectMatch 301 ^/john-borzok-dpm-podiatrist-st-augustine/?$ /providers/john-borzok/
+RedirectMatch 301 ^/podiatrist-near-me-st-augustine/?$ /services/podiatry/
+RedirectMatch 301 ^/yesenia-justiniano-md-woundcare-specialist-st-augustine/?$ /providers/yesenia-justiniano/
+RedirectMatch 301 ^/dermatology/?$ /services/dermatology/
+
+# Cache static assets (Next.js file names change on every build)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+# Security headers (same as next.config.ts sends on Node.js hosting)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
